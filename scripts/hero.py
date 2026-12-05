@@ -70,7 +70,7 @@ def arc(radius: float, start: float, end: float, sweep: int = 0) -> str:
     return f"M{x1:.2f} {y1:.2f} A{radius} {radius} 0 {large} {sweep} {x2:.2f} {y2:.2f}"
 
 
-def glyph_humanoid(x: float, y: float, color: str, w: float = 1.35, scale: float = 1.28) -> str:
+def glyph_person(x: float, y: float, color: str, w: float = 1.35, scale: float = 1.28) -> str:
     s = f'stroke="{color}" stroke-width="{w}" stroke-linecap="round" fill="none"'
     return (
         f'<g transform="translate({x:.1f} {y:.1f}) scale({scale})">'
@@ -79,6 +79,25 @@ def glyph_humanoid(x: float, y: float, color: str, w: float = 1.35, scale: float
         f'<line x1="-3.2" y1="-2.8" x2="3.2" y2="-2.8" {s}/>'
         f'<line x1="0" y1="0.4" x2="-2.4" y2="5.2" {s}/>'
         f'<line x1="0" y1="0.4" x2="2.4" y2="5.2" {s}/>'
+        f"</g>"
+    )
+
+
+def glyph_robot(x: float, y: float, color: str, w: float = 1.35, scale: float = 1.28) -> str:
+    """Humanoid machine: boxed head with antenna, plated torso, jointed limbs."""
+    s = f'stroke="{color}" stroke-width="{w}" stroke-linecap="round" fill="none"'
+    return (
+        f'<g transform="translate({x:.1f} {y:.1f}) scale({scale})">'
+        f'<circle cx="0" cy="-12.4" r="0.9" fill="{color}" stroke="none"/>'
+        f'<line x1="0" y1="-11.6" x2="0" y2="-9" {s}/>'
+        f'<rect x="-3.4" y="-9" width="6.8" height="4.6" rx="1.1" {s}/>'
+        f'<rect x="-4" y="-3.6" width="8" height="6.4" rx="1.2" {s}/>'
+        f'<line x1="-4" y1="-1.9" x2="-6.4" y2="1.4" {s}/>'
+        f'<line x1="4" y1="-1.9" x2="6.4" y2="1.4" {s}/>'
+        f'<line x1="-2" y1="2.8" x2="-2" y2="6.4" {s}/>'
+        f'<line x1="2" y1="2.8" x2="2" y2="6.4" {s}/>'
+        f'<line x1="-3.4" y1="6.6" x2="-1.4" y2="6.6" {s}/>'
+        f'<line x1="1.4" y1="6.6" x2="3.4" y2="6.6" {s}/>'
         f"</g>"
     )
 
@@ -175,7 +194,7 @@ def hero(theme: dict, now: dt.datetime) -> str:
             f'fill="{filled}" stroke="{c["accent"]}" stroke-width="1.2" stroke-opacity=".9"/>'
         )
         glyph = {
-            "humanoid": glyph_humanoid,
+            "humanoid": glyph_robot,
             "wheeled": glyph_wheeled,
             "rotor": glyph_rotor,
             "carrier": glyph_carrier,
@@ -230,7 +249,7 @@ def hero(theme: dict, now: dt.datetime) -> str:
 
   <circle cx="{CX}" cy="{CY}" r="{radius_core}" fill="{c["accent"]}" fill-opacity=".06"
           stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".5" stroke-dasharray="2 4"/>
-  {glyph_humanoid(CX, CY + 1, c["accent"], w=1.5, scale=1.9)}
+  {glyph_person(CX, CY + 1, c["accent"], w=1.5, scale=1.9)}
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>

@@ -63,6 +63,7 @@
   .motif .env { stroke: var(--accent); stroke-width: 1.2; stroke-opacity: .45; stroke-dasharray: 3 6; fill: none; }
   .motif .grad { stroke: var(--muted); stroke-width: 1; stroke-opacity: .25; }
   .motif .core { fill: var(--accent); fill-opacity: .07; stroke: var(--accent); stroke-width: 1.2; stroke-opacity: .55; stroke-dasharray: 3 5; }
+  .motif .sensor { fill: var(--accent); stroke: none; }
   .motif .agent, .motif .person { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; }
   .motif .pend { stroke: var(--accent-2); stroke-width: 5; stroke-opacity: .8; stroke-dasharray: 7 7; fill: none; stroke-linecap: round;
                  animation: march 2.4s linear infinite; }
@@ -143,10 +144,10 @@
 
   // 四个形态，顺时针各占一个 6 小时窗口
   const FORMS = [
-    { id: "humanoid", name: "人形",  span: "06–12", angle: 128, start: 6  },
-    { id: "wheeled",  name: "轮足",  span: "12–18", angle: 52,  start: 12 },
-    { id: "rotor",    name: "旋翼",  span: "18–24", angle: 305, start: 18 },
-    { id: "carrier",  name: "载运",  span: "00–06", angle: 214, start: 0  }
+    { id: "humanoid", name: "人形",  span: "06–12", angle: 128, start: 6,  glyph: "robot" },
+    { id: "wheeled",  name: "轮足",  span: "12–18", angle: 52,  start: 12, glyph: "wheeled" },
+    { id: "rotor",    name: "旋翼",  span: "18–24", angle: 305, start: 18, glyph: "rotor" },
+    { id: "carrier",  name: "载运",  span: "00–06", angle: 214, start: 0,  glyph: "carrier" }
   ];
 
   const polar = (r, deg) => {
@@ -167,12 +168,24 @@
 
   // ---- glyphs (same vocabulary as the banner) ----
   const glyphs = {
-    humanoid(g, h) {
+    person(g, h) {
       el("circle", { cx: 0, cy: -9.5, r: 2.8, ...h }, g);
       el("line", { x1: 0, y1: -6.6, x2: 0, y2: 0.6, ...h }, g);
       el("line", { x1: -4.2, y1: -3.4, x2: 4.2, y2: -3.4, ...h }, g);
       el("line", { x1: 0, y1: 0.6, x2: -3.1, y2: 6.6, ...h }, g);
       el("line", { x1: 0, y1: 0.6, x2: 3.1, y2: 6.6, ...h }, g);
+    },
+    robot(g, h) {
+      el("circle", { cx: 0, cy: -12.4, r: 0.9, class: "sensor" }, g);
+      el("line", { x1: 0, y1: -11.6, x2: 0, y2: -9, ...h }, g);
+      el("rect", { x: -3.4, y: -9, width: 6.8, height: 4.6, rx: 1.1, ...h }, g);
+      el("rect", { x: -4, y: -3.6, width: 8, height: 6.4, rx: 1.2, ...h }, g);
+      el("line", { x1: -4, y1: -1.9, x2: -6.4, y2: 1.4, ...h }, g);
+      el("line", { x1: 4, y1: -1.9, x2: 6.4, y2: 1.4, ...h }, g);
+      el("line", { x1: -2, y1: 2.8, x2: -2, y2: 6.4, ...h }, g);
+      el("line", { x1: 2, y1: 2.8, x2: 2, y2: 6.4, ...h }, g);
+      el("line", { x1: -3.4, y1: 6.6, x2: -1.4, y2: 6.6, ...h }, g);
+      el("line", { x1: 1.4, y1: 6.6, x2: 3.4, y2: 6.6, ...h }, g);
     },
     wheeled(g, h) {
       el("line", { x1: -6, y1: -1.6, x2: 6, y2: -1.6, ...h }, g);
@@ -220,7 +233,7 @@
 
     const [ax, ay] = polar(R_AGENT, f.angle);
     const g = el("g", { class: "agent", transform: `translate(${ax.toFixed(1)} ${ay.toFixed(1)}) scale(1.5)` }, svg);
-    glyphs[f.id](g, {});
+    glyphs[f.glyph](g, {});
 
     const [wx, wy] = polar(R_ENV + 26, f.angle);
     const t = el("text", { class: "win", x: wx.toFixed(1), y: (wy + 5).toFixed(1), "text-anchor": "middle" }, svg);
@@ -233,8 +246,8 @@
 
   // the person, at the centre, inside a protective ring
   el("circle", { class: "core", cx: CX, cy: CY, r: R_CORE }, svg);
-  const person = el("g", { class: "person", transform: `translate(${CX} ${CY + 2}) scale(2.6)` }, svg);
-  glyphs.humanoid(person, {});
+  const personG = el("g", { class: "person", transform: `translate(${CX} ${CY + 2}) scale(2.6)` }, svg);
+  glyphs.person(personG, {});
 
   // ---- legend ----
   const legend = document.getElementById("legend");
