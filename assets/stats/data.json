@@ -1,0 +1,34 @@
+{
+  "fetchedAt": "2026-12-05T03:50:38Z",
+  "followers": 4,
+  "publicRepos": 15,
+  "totalStars": 4,
+  "totalContributions": 400,
+  "languages": [
+    {
+      "name": "Python",
+      "color": "#3572A5",
+      "share": 56.0
+    },
+    {
+      "name": "C++",
+      "color": "#f34b7d",
+      "share": 31.4
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "share": 5.4
+    },
+    {
+      "name": "Shell",
+      "color": "#89e051",
+      "share": 4.2
+    },
+    {
+      "name": "C",
+      "color": "#555555",
+      "share": 1.9
+    }
+  ]
+}
