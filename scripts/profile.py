@@ -218,20 +218,40 @@ def bump_versions(stamp: str) -> None:
 
 
 def main() -> None:
+    """Write only what actually changed, so a scheduled run stays quiet."""
     STATS.mkdir(parents=True, exist_ok=True)
     data = collect()
     now = dt.datetime.now(dt.timezone.utc)
 
-    (STATS / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for name, theme in THEMES.items():
-        (STATS / f"year-{name}.svg").write_text(year_svg(theme, now), encoding="utf-8")
-        (STATS / f"overview-{name}.svg").write_text(overview_svg(theme, data), encoding="utf-8")
-        (STATS / f"languages-{name}.svg").write_text(languages_svg(theme, data), encoding="utf-8")
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    previous = STATS / "data.json"
+    # fetchedAt always differs; compare only the numbers that matter
+    def comparable(d: dict) -> dict:
+        return {k: v for k, v in d.items() if k != "fetchedAt"}
 
-    bump_versions(now.strftime("%Y%m%d%H%M"))
-    print(f"updated stats: followers={data['followers']} repos={data['publicRepos']} "
-          f"stars={data['totalStars']} contributions={data['totalContributions']} "
-          f"languages={[l['name'] for l in data['languages']]}")
+    stats_changed = not previous.exists() or comparable(json.loads(previous.read_text(encoding="utf-8"))) != comparable(data)
+
+    rendered: dict[str, str] = {}
+    for name, theme in THEMES.items():
+        rendered[f"year-{name}"] = year_svg(theme, now)
+        rendered[f"overview-{name}"] = overview_svg(theme, data)
+        rendered[f"languages-{name}"] = languages_svg(theme, data)
+
+    drawn = False
+    for stem, content in rendered.items():
+        path = STATS / f"{stem}.svg"
+        if not path.exists() or path.read_text(encoding="utf-8") != content:
+            path.write_text(content, encoding="utf-8")
+            drawn = True
+
+    if stats_changed:
+        previous.write_text(payload, encoding="utf-8")
+    if stats_changed or drawn:
+        bump_versions(now.strftime("%Y%m%d%H%M"))
+        print(f"updated stats: followers={data['followers']} repos={data['publicRepos']} "
+              f"stars={data['totalStars']} contributions={data['totalContributions']}")
+    else:
+        print("stats unchanged; cache key left alone")
 
 
 if __name__ == "__main__":

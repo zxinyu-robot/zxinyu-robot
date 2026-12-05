@@ -7,17 +7,24 @@ layers, several embodied forms*:
   dashed outer ring   governing envelope (norms / right-of-way), with slot ticks
   solid mid arc       coordinated domain (shared reach), with a permission gap
   solid inner arc     individual reachable domain, with a permission gap
-  centre square       coordination / governance layer, not a single agent
+  centre person       the human the whole arrangement exists to protect
   four glyphs         humanoid · wheeled quadruped · carrier · rotorcraft
   thin spokes         negotiation channels back to the coordination layer
+
+Each form owns a six-hour window, and the slot covering the *generation* hour is
+drawn as active. A scheduled run keeps that within the hour, so the banner
+tracks the clock without any client-side script.
 
 Regenerate with: python3 scripts/hero.py
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import math
 import pathlib
+import re
+import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "brand"
@@ -35,6 +42,19 @@ THEMES = {
 }
 
 CX, CY = 742.0, 112.0
+TZ = zoneinfo.ZoneInfo("Asia/Shanghai")
+
+
+def active_form(now: dt.datetime) -> str:
+    """Which form owns the current six-hour window."""
+    hour = now.astimezone(TZ).hour
+    if hour < 6:
+        return "carrier"      # 00-06
+    if hour < 12:
+        return "humanoid"     # 06-12
+    if hour < 18:
+        return "wheeled"      # 12-18
+    return "rotor"            # 18-24
 
 
 def polar(radius: float, deg: float) -> tuple[float, float]:
@@ -101,17 +121,18 @@ def glyph_rotor(x: float, y: float, color: str, w: float = 1.35, scale: float = 
     )
 
 
-def hero(theme: dict) -> str:
+def hero(theme: dict, now: dt.datetime) -> str:
     """Compose the banner: shared field, governing envelope, allocated slots."""
     c = theme
-    # (angle, form, allocated window) — the clockwise sweep reads as a schedule
+    # (angle, form, allocated window) — clockwise sweep = one full day
     angles = [
-        (128, "humanoid", "06–09"),
-        (52, "wheeled", "09–12"),
-        (305, "rotor", "12–15"),
-        (214, "carrier", "15–18"),
+        (128, "humanoid", "06–12"),
+        (52, "wheeled", "12–18"),
+        (305, "rotor", "18–24"),
+        (214, "carrier", "00–06"),
     ]
-    radius_env, radius_agent = 104, 74
+    active = active_form(now)
+    radius_env, radius_agent, radius_core = 104, 74, 27
 
     # dot field: keep it outside the envelope so the diagram stays legible
     dots = []
@@ -124,20 +145,34 @@ def hero(theme: dict) -> str:
     # each form owns a bounded slot on the envelope
     slots, ticks, spokes, gates, glyphs, windows = [], [], [], [], [], []
     for deg, kind, window in angles:
-        slots.append(
-            f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
-            f'stroke-width="3.2" stroke-opacity=".75" stroke-linecap="round" fill="none"/>'
-        )
+        if kind == active:
+            halo = (
+                f'<path d="{arc(radius_env, deg - 13, deg + 13, sweep=1)}" stroke="{c["accent"]}" '
+                f'stroke-width="7" stroke-linecap="round" fill="none">'
+                f'<animate attributeName="stroke-opacity" values=".10;.30;.10" dur="3.2s" '
+                f'repeatCount="indefinite"/></path>'
+            )
+            slots.append(halo + (
+                f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
+                f'stroke-width="4.2" stroke-opacity="1" stroke-linecap="round" fill="none"/>'
+            ))
+        else:
+            slots.append(
+                f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
+                f'stroke-width="3.2" stroke-opacity=".7" stroke-linecap="round" fill="none"/>'
+            )
         ax, ay = polar(radius_agent, deg)
         gx, gy = polar(radius_env, deg)
         sx, sy = polar(radius_env, deg)
+        ix, iy = polar(radius_core + 3, deg)
         spokes.append(
-            f'<line x1="{CX}" y1="{CY}" x2="{sx:.1f}" y2="{sy:.1f}" '
+            f'<line x1="{ix:.1f}" y1="{iy:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
             f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".18"/>'
         )
+        filled = c["accent"] if kind == active else "none"
         gates.append(
             f'<rect x="{gx - 2.8:.1f}" y="{gy - 2.8:.1f}" width="5.6" height="5.6" '
-            f'fill="none" stroke="{c["accent"]}" stroke-width="1.2" stroke-opacity=".9"/>'
+            f'fill="{filled}" stroke="{c["accent"]}" stroke-width="1.2" stroke-opacity=".9"/>'
         )
         glyph = {
             "humanoid": glyph_humanoid,
@@ -148,9 +183,10 @@ def hero(theme: dict) -> str:
         glyphs.append(glyph(ax, ay, c["accent"]))
 
         wx, wy = polar(radius_env + 13, deg)
+        label_fill = c["accent"] if kind == active else c["muted"]
         windows.append(
             f'<text x="{wx:.1f}" y="{wy + 3:.1f}" font-family="{FONT}" font-size="9" font-weight="700" '
-            f'fill="{c["muted"]}" text-anchor="middle" letter-spacing=".3">{window}</text>'
+            f'fill="{label_fill}" text-anchor="middle" letter-spacing=".3">{window}</text>'
         )
 
     graduations = "".join(
@@ -162,10 +198,12 @@ def hero(theme: dict) -> str:
     # an occupancy still being negotiated: dashed, between two allocated slots
     pending = (
         f'<path d="{arc(radius_env, 254, 276, sweep=1)}" stroke="{c["accent2"]}" stroke-width="3" '
-        f'stroke-opacity=".75" stroke-linecap="round" stroke-dasharray="4 4" fill="none"/>'
+        f'stroke-opacity=".75" stroke-linecap="round" stroke-dasharray="4 4" fill="none">'
+        f'<animate attributeName="stroke-dashoffset" values="0;-16" dur="2.4s" repeatCount="indefinite"/>'
+        f'</path>'
     )
 
-    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination: one shared field, labelled right-of-way windows per form, and one occupancy still under negotiation">
+    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination: a person at the centre of one shared field, autonomous forms admitted through gated right-of-way windows (currently {active}) rather than operating freely">
   <defs>
     <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="{c["accent"]}"/>
@@ -190,9 +228,9 @@ def hero(theme: dict) -> str:
   {''.join(gates)}
   {''.join(glyphs)}
 
-  <rect x="{CX - 7}" y="{CY - 7}" width="14" height="14" rx="2.5"
-        stroke="{c["accent"]}" stroke-width="1.5" fill="none"/>
-  <circle cx="{CX}" cy="{CY}" r="2" fill="{c["accent"]}"/>
+  <circle cx="{CX}" cy="{CY}" r="{radius_core}" fill="{c["accent"]}" fill-opacity=".06"
+          stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".5" stroke-dasharray="2 4"/>
+  {glyph_humanoid(CX, CY + 1, c["accent"], w=1.5, scale=1.9)}
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>
@@ -214,12 +252,35 @@ def _chip_positions(labels: list[str]):
         x += width + 9
 
 
+def bump_versions(stamp: str) -> None:
+    for name in ("README.md", "README.en.md"):
+        path = ROOT / name
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        new = re.sub(r"\?v=\d+", f"?v={stamp}", text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    now = dt.datetime.now(dt.timezone.utc)
+    changed = False
     for name, theme in THEMES.items():
         path = OUT / f"hero-{name}.svg"
-        path.write_text(hero(theme), encoding="utf-8")
-        print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")
+        rendered = hero(theme, now)
+        if path.exists() and path.read_text(encoding="utf-8") == rendered:
+            continue
+        path.write_text(rendered, encoding="utf-8")
+        changed = True
+        print(f"wrote {path.relative_to(ROOT)} ({len(rendered)} bytes)")
+
+    if changed:
+        bump_versions(now.astimezone(TZ).strftime("%Y%m%d%H%M"))
+        print(f"active window: {active_form(now)} at {now.astimezone(TZ):%H:%M %Z}")
+    else:
+        print(f"hero unchanged (active: {active_form(now)})")
 
 
 if __name__ == "__main__":
