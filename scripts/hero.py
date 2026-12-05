@@ -104,7 +104,13 @@ def glyph_rotor(x: float, y: float, color: str, w: float = 1.35, scale: float = 
 def hero(theme: dict) -> str:
     """Compose the banner: shared field, governing envelope, allocated slots."""
     c = theme
-    angles = [(128, "humanoid"), (52, "wheeled"), (305, "rotor"), (214, "carrier")]
+    # (angle, form, allocated window) — the clockwise sweep reads as a schedule
+    angles = [
+        (128, "humanoid", "06–09"),
+        (52, "wheeled", "09–12"),
+        (305, "rotor", "12–15"),
+        (214, "carrier", "15–18"),
+    ]
     radius_env, radius_agent = 104, 74
 
     # dot field: keep it outside the envelope so the diagram stays legible
@@ -116,19 +122,12 @@ def hero(theme: dict) -> str:
                 dots.append(f'<circle cx="{x}" cy="{y}" r="1.4" fill="{c["dot"]}"/>')
 
     # each form owns a bounded slot on the envelope
-    slots, ticks, spokes, gates, glyphs = [], [], [], [], []
-    for deg, kind in angles:
+    slots, ticks, spokes, gates, glyphs, windows = [], [], [], [], [], []
+    for deg, kind, window in angles:
         slots.append(
             f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
             f'stroke-width="3.2" stroke-opacity=".75" stroke-linecap="round" fill="none"/>'
         )
-        for edge in (deg - 14, deg + 14):
-            x1, y1 = polar(radius_env - 5, edge)
-            x2, y2 = polar(radius_env + 5, edge)
-            ticks.append(
-                f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-                f'stroke="{c["muted"]}" stroke-width="1" stroke-opacity=".45"/>'
-            )
         ax, ay = polar(radius_agent, deg)
         gx, gy = polar(radius_env, deg)
         sx, sy = polar(radius_env, deg)
@@ -148,7 +147,25 @@ def hero(theme: dict) -> str:
         }[kind]
         glyphs.append(glyph(ax, ay, c["accent"]))
 
-    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination, spatial intelligence, reliable autonomy">
+        wx, wy = polar(radius_env + 13, deg)
+        windows.append(
+            f'<text x="{wx:.1f}" y="{wy + 3:.1f}" font-family="{FONT}" font-size="9" font-weight="700" '
+            f'fill="{c["muted"]}" text-anchor="middle" letter-spacing=".3">{window}</text>'
+        )
+
+    graduations = "".join(
+        f'<line x1="{polar(radius_env - 4, d)[0]:.1f}" y1="{polar(radius_env - 4, d)[1]:.1f}" '
+        f'x2="{polar(radius_env + 2, d)[0]:.1f}" y2="{polar(radius_env + 2, d)[1]:.1f}" '
+        f'stroke="{c["muted"]}" stroke-width="1" stroke-opacity=".28"/>'
+        for d in range(0, 360, 15)
+    )
+    # an occupancy still being negotiated: dashed, between two allocated slots
+    pending = (
+        f'<path d="{arc(radius_env, 254, 276, sweep=1)}" stroke="{c["accent2"]}" stroke-width="3" '
+        f'stroke-opacity=".75" stroke-linecap="round" stroke-dasharray="4 4" fill="none"/>'
+    )
+
+    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination: one shared field, labelled right-of-way windows per form, and one occupancy still under negotiation">
   <defs>
     <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="{c["accent"]}"/>
@@ -163,10 +180,13 @@ def hero(theme: dict) -> str:
 
   <circle cx="{CX}" cy="{CY}" r="{radius_env}" stroke="{c["accent"]}" stroke-width="1"
           stroke-opacity=".38" stroke-dasharray="2 5" fill="none"/>
+  {graduations}
 
   {''.join(spokes)}
   {''.join(slots)}
+  {pending}
   {''.join(ticks)}
+  {''.join(windows)}
   {''.join(gates)}
   {''.join(glyphs)}
 
