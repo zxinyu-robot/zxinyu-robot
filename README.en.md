@@ -6,8 +6,6 @@
 </picture>
 
 <p>
-  <a href="mailto:zxiangsheng@outlook.com"><img alt="Email" src="https://img.shields.io/badge/Email-zxiangsheng%40outlook.com-0d7f76?style=flat-square&labelColor=18181b&logo=gmail&logoColor=white"></a>
-  <a href="https://github.com/zxinyu-robot"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-zxinyu--robot-0d7f76?style=flat-square&labelColor=18181b&logo=github&logoColor=white"></a>
   <a href="https://huggingface.co/RobotPelicans"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-RobotPelicans-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></a>
   <a href="https://github.com/zxinyu-robot/portfolio"><img alt="Project index" src="https://img.shields.io/badge/Project%20index-repositories-0d7f76?style=flat-square&labelColor=18181b"></a>
 </p>
