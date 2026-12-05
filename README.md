@@ -84,10 +84,23 @@
 ## 🛠️ 技术栈
 
 <div align="center">
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,py,pytorch,opencv,ros,docker,linux,cmake,bash,git&theme=dark">
-    <img alt="Tech stack" src="https://skillicons.dev/icons?i=cpp,py,pytorch,opencv,ros,docker,linux,cmake,bash,git&theme=light">
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,py,c,pytorch,opencv,ros&theme=dark">
+    <img alt="语言与框架" src="https://skillicons.dev/icons?i=cpp,py,c,pytorch,opencv,ros&theme=light">
   </picture>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=dark">
+    <img alt="工具与平台" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
+  </picture>
+</p>
+
+<sub>NumPy · pytest · Ruff · Hugging Face Transformers · MuJoCo · CycloneDDS</sub>
+
 </div>
 
 ## 📊 统计
