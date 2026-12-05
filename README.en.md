@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612051232">
-  <img alt="Xinyu Zeng — cross-form autonomous coordination, spatial intelligence, reliable autonomy" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612051232" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612051235">
+  <img alt="Xinyu Zeng — cross-form autonomous coordination, spatial intelligence, reliable autonomy" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612051235" width="880">
 </picture>
 
 <p>
@@ -13,8 +13,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612051232">
-  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612051232" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612051235">
+  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612051235" width="880">
 </picture>
 
 <sub><a href="https://zxinyu-robot.github.io/zxinyu-robot/">Live version · switches on Beijing time →</a></sub>
@@ -26,7 +26,7 @@
 - 🧭 **Robot navigation algorithm and systems engineer.** My focus is turning localization, mapping and task execution into runtimes that stay explainable, degradable and reproducible in the real world.
 - 🛰️ **Spatial state** is the recurring theme: embedding local SLAM increments into one coordinate frame and managing map state through versioned transactions, instead of letting every module keep its own local truth.
 - ⚡ Hands-on with **edge deployment** on Jetson Orin NX and RK3588 — TensorRT / RKNN quantization and on-device inference profiling.
-- 🧩 **Cross-form coordination** is where I want the work to go: unifying rotorcraft, legged and wheeled platforms under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), and studying permission boundaries and safe degradation across agents rather than stacking single-robot capabilities.
+- 🧩 **Cross-form coordination** is where I want the work to go: unifying rotorcraft, humanoid and quadruped platforms under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), and studying permission boundaries and safe degradation across agents rather than stacking single-robot capabilities.
 - 🧠 Currently extending into **multimodal model deployment and policy learning**: on-device multimodal integration, BC / DAgger, PPO with teacher–student distillation, and Sim2Sim evaluation.
 - 📫 Happy to talk about robot runtimes, spatial state, failure recovery and reproducible validation — reach me through the badges above.
 
@@ -96,13 +96,13 @@ The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612051232">
-  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612051232" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612051235">
+  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612051235" width="808">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612051232">
-  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612051232" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612051235">
+  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612051235" width="808">
 </picture>
 
 <picture>

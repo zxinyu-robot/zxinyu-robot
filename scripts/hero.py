@@ -46,15 +46,13 @@ TZ = zoneinfo.ZoneInfo("Asia/Shanghai")
 
 
 def active_form(now: dt.datetime) -> str:
-    """Which form owns the current six-hour window."""
+    """Which machine owns the current eight-hour window. The person is never scheduled."""
     hour = now.astimezone(TZ).hour
-    if hour < 6:
-        return "carrier"      # 00-06
-    if hour < 12:
-        return "humanoid"     # 06-12
-    if hour < 18:
-        return "wheeled"      # 12-18
-    return "rotor"            # 18-24
+    if hour < 8:
+        return "rotor"        # 00-08 air corridor
+    if hour < 16:
+        return "humanoid"     # 08-16
+    return "quadruped"        # 16-24
 
 
 def polar(radius: float, deg: float) -> tuple[float, float]:
@@ -141,88 +139,120 @@ def glyph_rotor(x: float, y: float, color: str, w: float = 1.35, scale: float = 
 
 
 def hero(theme: dict, now: dt.datetime) -> str:
-    """Compose the banner: shared field, governing envelope, allocated slots."""
+    """Two stacked corridors: air above, ground below, a person on the ground.
+
+    The air corridor carries the rotorcraft; the ground corridor carries the
+    humanoid and the quadruped, standing at the same level as the person.
+    Each machine taps in through a gate on its corridor, and each owns an
+    eight-hour window. The person is never scheduled.
+    """
     c = theme
-    # (angle, form, allocated window) — clockwise sweep = one full day
-    angles = [
-        (128, "humanoid", "06–12"),
-        (52, "wheeled", "12–18"),
-        (305, "rotor", "18–24"),
-        (214, "carrier", "00–06"),
-    ]
     active = active_form(now)
-    radius_env, radius_agent, radius_core = 104, 74, 27
 
-    # dot field: keep it outside the envelope so the diagram stays legible
-    dots = []
-    for i in range(16):
-        for j in range(9):
-            x, y = 560 + i * 21, 18 + j * 24
-            if math.hypot(x - CX, y - CY) > radius_env + 14:
-                dots.append(f'<circle cx="{x}" cy="{y}" r="1.4" fill="{c["dot"]}"/>')
+    windows = {
+        "rotor": "00–08",
+        "humanoid": "08–16",
+        "quadruped": "16–24",
+    }
 
-    # each form owns a bounded slot on the envelope
-    slots, ticks, spokes, gates, glyphs, windows = [], [], [], [], [], []
-    for deg, kind, window in angles:
-        if kind == active:
-            halo = (
-                f'<path d="{arc(radius_env, deg - 13, deg + 13, sweep=1)}" stroke="{c["accent"]}" '
-                f'stroke-width="7" stroke-linecap="round" fill="none">'
-                f'<animate attributeName="stroke-opacity" values=".10;.30;.10" dur="3.2s" '
-                f'repeatCount="indefinite"/></path>'
-            )
-            slots.append(halo + (
-                f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
-                f'stroke-width="4.2" stroke-opacity="1" stroke-linecap="round" fill="none"/>'
-            ))
-        else:
-            slots.append(
-                f'<path d="{arc(radius_env, deg - 11, deg + 11, sweep=1)}" stroke="{c["accent"]}" '
-                f'stroke-width="3.2" stroke-opacity=".7" stroke-linecap="round" fill="none"/>'
-            )
-        ax, ay = polar(radius_agent, deg)
-        gx, gy = polar(radius_env, deg)
-        sx, sy = polar(radius_env, deg)
-        ix, iy = polar(radius_core + 3, deg)
-        spokes.append(
-            f'<line x1="{ix:.1f}" y1="{iy:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
-            f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".18"/>'
-        )
-        filled = c["accent"] if kind == active else "none"
-        gates.append(
-            f'<rect x="{gx - 2.8:.1f}" y="{gy - 2.8:.1f}" width="5.6" height="5.6" '
-            f'fill="{filled}" stroke="{c["accent"]}" stroke-width="1.2" stroke-opacity=".9"/>'
-        )
-        glyph = {
-            "humanoid": glyph_robot,
-            "wheeled": glyph_wheeled,
-            "rotor": glyph_rotor,
-            "carrier": glyph_carrier,
-        }[kind]
-        glyphs.append(glyph(ax, ay, c["accent"]))
-
-        wx, wy = polar(radius_env + 13, deg)
-        label_fill = c["accent"] if kind == active else c["muted"]
-        windows.append(
-            f'<text x="{wx:.1f}" y="{wy + 3:.1f}" font-family="{FONT}" font-size="9" font-weight="700" '
-            f'fill="{label_fill}" text-anchor="middle" letter-spacing=".3">{window}</text>'
-        )
-
-    graduations = "".join(
-        f'<line x1="{polar(radius_env - 4, d)[0]:.1f}" y1="{polar(radius_env - 4, d)[1]:.1f}" '
-        f'x2="{polar(radius_env + 2, d)[0]:.1f}" y2="{polar(radius_env + 2, d)[1]:.1f}" '
-        f'stroke="{c["muted"]}" stroke-width="1" stroke-opacity=".28"/>'
-        for d in range(0, 360, 15)
+    # ---- field ----
+    dots = "".join(
+        f'<circle cx="{556 + i * 22}" cy="{16 + j * 24}" r="1.4" fill="{c["dot"]}"/>'
+        for i in range(14) for j in range(9)
+        if not (576 - 8 <= 556 + i * 22 <= 856 + 8 and 26 - 8 <= 16 + j * 24 <= 216 + 8)
     )
-    # an occupancy still being negotiated: dashed, between two allocated slots
-    pending = (
-        f'<path d="{arc(radius_env, 254, 276, sweep=1)}" stroke="{c["accent2"]}" stroke-width="3" '
-        f'stroke-opacity=".75" stroke-linecap="round" stroke-dasharray="4 4" fill="none">'
-        f'<animate attributeName="stroke-dashoffset" values="0;-16" dur="2.4s" repeatCount="indefinite"/>'
+    field = (
+        f'<rect x="576" y="26" width="280" height="190" rx="30" '
+        f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".32" stroke-dasharray="2 5" fill="none"/>'
+    )
+
+    # ---- corridors ----
+    air_y, ground_y = 78.0, 206.0
+    air = (
+        f'<line x1="620" y1="{air_y}" x2="790" y2="{air_y}" stroke="{c["accent"]}" '
+        f'stroke-width="1.2" stroke-opacity=".45" stroke-dasharray="4 5"/>'
+    )
+    ground = (
+        f'<line x1="600" y1="{ground_y}" x2="830" y2="{ground_y}" '
+        f'stroke="{c["line"]}" stroke-width="1.4" stroke-opacity=".9"/>'
+        + "".join(
+            f'<line x1="{x}" y1="{ground_y}" x2="{x - 4}" y2="{ground_y + 5}" '
+            f'stroke="{c["line"]}" stroke-width="1" stroke-opacity=".7"/>'
+            for x in range(606, 830, 14)
+        )
+    )
+
+    # ---- the person, unscheduled, at ground level ----
+    px, py = 706.0, ground_y - 6.6 * 2.0
+    person = glyph_person(px, py, c["accent"], w=1.6, scale=2.0)
+
+    # ---- machines ----
+    machines = [
+        ("humanoid", 620.0, 1.5),
+        ("quadruped", 800.0, 1.5),
+    ]
+    glyph_for = {"humanoid": glyph_robot, "quadruped": glyph_wheeled, "rotor": glyph_rotor}
+    ground_drop = {"humanoid": 6.6, "quadruped": 5.7, "rotor": 0.0}
+
+    parts = []
+    for kind, mx, sc in machines:
+        my = ground_y - ground_drop[kind] * sc
+        parts.append(glyph_for[kind](mx, my, c["accent"], scale=sc))
+        parts.append(
+            f'<rect x="{mx - 2.8:.1f}" y="{ground_y - 2.8:.1f}" width="5.6" height="5.6" '
+            f'fill="{c["accent"] if kind == active else "none"}" stroke="{c["accent"]}" '
+            f'stroke-width="1.2" stroke-opacity=".9"/>'
+        )
+        label_fill = c["accent"] if kind == active else c["muted"]
+        parts.append(
+            f'<text x="{mx:.1f}" y="{ground_y + 15:.1f}" font-family="{FONT}" font-size="9" '
+            f'font-weight="700" fill="{label_fill}" text-anchor="middle" letter-spacing=".3">'
+            f'{windows[kind]}</text>'
+        )
+
+    # ---- rotorcraft, above the ground layer ----
+    rx_, ry_ = 706.0, 50.0
+    parts.append(glyph_rotor(rx_, ry_, c["accent"], scale=1.5))
+    parts.append(
+        f'<rect x="{rx_ - 2.8:.1f}" y="{air_y - 2.8:.1f}" width="5.6" height="5.6" '
+        f'fill="{c["accent"] if "rotor" == active else "none"}" stroke="{c["accent"]}" '
+        f'stroke-width="1.2" stroke-opacity=".9"/>'
+    )
+    parts.append(
+        f'<text x="{rx_:.1f}" y="34" font-family="{FONT}" font-size="9" font-weight="700" '
+        f'fill="{c["accent"] if "rotor" == active else c["muted"]}" text-anchor="middle" '
+        f'letter-spacing=".3">{windows["rotor"]}</text>'
+    )
+    parts.append(
+        f'<line x1="{rx_:.1f}" y1="{air_y}" x2="{rx_:.1f}" y2="{ground_y - 22}" '
+        f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".22" stroke-dasharray="2 5"/>'
+    )
+
+    # ---- negotiation channel: the person is linked to every machine ----
+    for mx in (620.0, 800.0):
+        parts.append(
+            f'<line x1="{px:.1f}" y1="{ground_y}" x2="{mx:.1f}" y2="{ground_y}" '
+            f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".2"/>'
+        )
+
+    # ---- unallocated airspace, still being negotiated ----
+    parts.append(
+        f'<path d="M756 {air_y} L790 {air_y}" stroke="{c["accent2"]}" stroke-width="3" '
+        f'stroke-opacity=".7" stroke-linecap="round" stroke-dasharray="4 5" fill="none">'
+        f'<animate attributeName="stroke-dashoffset" values="0;-18" dur="2.4s" repeatCount="indefinite"/>'
         f'</path>'
     )
 
-    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination: a person at the centre of one shared field, autonomous forms admitted through gated right-of-way windows (currently {active}) rather than operating freely">
+    # ---- the active machine gets a floor glow ----
+    glow_map = {"humanoid": (620.0, ground_y), "quadruped": (800.0, ground_y), "rotor": (rx_, air_y)}
+    gx, gy = glow_map[active]
+    glow = (
+        f'<ellipse cx="{gx:.1f}" cy="{gy:.1f}" rx="26" ry="5" fill="{c["accent"]}">'
+        f'<animate attributeName="fill-opacity" values=".08;.26;.08" dur="3.2s" repeatCount="indefinite"/>'
+        f'</ellipse>'
+    )
+
+    return f"""<svg width="880" height="230" viewBox="0 0 880 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xinyu Zeng — cross-form autonomous coordination: a person on the ground layer, humanoid and quadruped beside them, rotorcraft above, each machine admitted through a gated time window (currently {active})">
   <defs>
     <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="{c["accent"]}"/>
@@ -230,26 +260,13 @@ def hero(theme: dict, now: dt.datetime) -> str:
     </linearGradient>
   </defs>
 
-  {''.join(dots)}
-
-  <line x1="{CX - 132}" y1="{CY}" x2="{CX + 132}" y2="{CY}" stroke="{c["line"]}" stroke-width="1" stroke-opacity=".45"/>
-  <line x1="{CX}" y1="{CY - 132}" x2="{CX}" y2="{CY + 132}" stroke="{c["line"]}" stroke-width="1" stroke-opacity=".45"/>
-
-  <circle cx="{CX}" cy="{CY}" r="{radius_env}" stroke="{c["accent"]}" stroke-width="1"
-          stroke-opacity=".38" stroke-dasharray="2 5" fill="none"/>
-  {graduations}
-
-  {''.join(spokes)}
-  {''.join(slots)}
-  {pending}
-  {''.join(ticks)}
-  {''.join(windows)}
-  {''.join(gates)}
-  {''.join(glyphs)}
-
-  <circle cx="{CX}" cy="{CY}" r="{radius_core}" fill="{c["accent"]}" fill-opacity=".06"
-          stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".5" stroke-dasharray="2 4"/>
-  {glyph_person(CX, CY + 1, c["accent"], w=1.5, scale=1.9)}
+  {dots}
+  {field}
+  {air}
+  {ground}
+  {''.join(parts)}
+  {person}
+  {glow}
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612051232">
-  <img alt="Xinyu Zeng — 跨形态自主协同 · 空间智能 · 可靠自主" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612051232" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612051235">
+  <img alt="Xinyu Zeng — 跨形态自主协同 · 空间智能 · 可靠自主" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612051235" width="880">
 </picture>
 
 <p>
@@ -14,8 +14,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612051232">
-  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612051232" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612051235">
+  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612051235" width="880">
 </picture>
 
 <sub><a href="https://zxinyu-robot.github.io/zxinyu-robot/">交互版 · 按北京时间实时切换 →</a></sub>
@@ -27,7 +27,7 @@
 - 🧭 机器人**导航算法与系统工程师**。工作重心是把定位、建图与任务执行做成在真实环境里可解释、可降级、可复现的运行时。
 - 🛰️ 关注 **空间状态**：把局部 SLAM 增量状态嵌入统一坐标，用版本化事务管理地图状态，而不是让各模块各自持有局部真值。
 - ⚡ 做过 **边缘异构部署**：Jetson Orin NX / RK3588，TensorRT / RKNN 量化与端侧推理性能分析。
-- 🧩 关注 **跨形态协同**：把旋翼、足式与轮式平台统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究多体协作中的权限边界与安全降级，而不是把单体能力简单叠加。
+- 🧩 关注 **跨形态协同**：把旋翼、人形与四足平台统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究多体协作中的权限边界与安全降级，而不是把单体能力简单叠加。
 - 🧠 近期向 **多模态模型部署与策略学习** 延伸：多模态模型端侧接入、BC / DAgger、PPO / Teacher–Student 蒸馏与 Sim2Sim 评测。
 - 📫 欢迎围绕机器人运行时、空间状态、故障恢复与可复现验证交流 —— 通过上方徽章联系我。
 
@@ -97,13 +97,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612051232">
-  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612051232" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612051235">
+  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612051235" width="808">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612051232">
-  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612051232" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612051235">
+  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612051235" width="808">
 </picture>
 
 <picture>
