@@ -17,6 +17,8 @@
   <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612050424" width="880">
 </picture>
 
+<sub><a href="https://zxinyu-robot.github.io/zxinyu-robot/">Live version · switches on Beijing time →</a></sub>
+
 </div>
 
 ## 🧭 About

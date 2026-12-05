@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cross-form coordination — live (Asia/Shanghai)</title>
+<meta name="description" content="Governance view of cross-form autonomous coordination: a person at the centre, autonomous forms admitted through gated right-of-way windows, following Beijing time.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --text: #1f2328;
+    --muted: #57606a;
+    --line: #d8dee4;
+    --track: #eaeef2;
+    --accent: #0d7f76;
+    --accent-2: #2563eb;
+    --active: #0d7f76;
+    --idle: #7aa39f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --panel: #111a22;
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --line: #30363d;
+      --track: #21262d;
+      --accent: #5eead4;
+      --accent-2: #93c5fd;
+      --active: #5eead4;
+      --idle: #2f5c58;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 22px 64px; }
+  .eyebrow {
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  h1 { margin: 10px 0 6px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; }
+  .lead { color: var(--muted); margin: 0 0 26px; max-width: 62ch; font-size: 14px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+  .motif { width: 100%; height: auto; display: block; }
+  .motif .slot { stroke: var(--idle); stroke-width: 5; stroke-opacity: .85; stroke-linecap: round; fill: none; }
+  .motif .slot.on { stroke: var(--active); stroke-width: 7; stroke-opacity: 1; }
+  .motif .halo { stroke: var(--active); stroke-width: 13; stroke-opacity: 0; stroke-linecap: round; fill: none; }
+  .motif .halo.on { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { stroke-opacity: .10; } 50% { stroke-opacity: .32; } }
+  .motif .gate { fill: none; stroke: var(--idle); stroke-width: 1.6; }
+  .motif .gate.on { fill: var(--active); stroke: var(--active); }
+  .motif .win { fill: var(--muted); font-size: 13px; font-weight: 700; }
+  .motif .win.on { fill: var(--active); }
+  .motif .spoke { stroke: var(--line); stroke-width: 1.2; stroke-opacity: .8; }
+  .motif .env { stroke: var(--accent); stroke-width: 1.2; stroke-opacity: .45; stroke-dasharray: 3 6; fill: none; }
+  .motif .grad { stroke: var(--muted); stroke-width: 1; stroke-opacity: .25; }
+  .motif .core { fill: var(--accent); fill-opacity: .07; stroke: var(--accent); stroke-width: 1.2; stroke-opacity: .55; stroke-dasharray: 3 5; }
+  .motif .agent, .motif .person { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .motif .pend { stroke: var(--accent-2); stroke-width: 5; stroke-opacity: .8; stroke-dasharray: 7 7; fill: none; stroke-linecap: round;
+                 animation: march 2.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -28; } }
+  @media (prefers-reduced-motion: reduce) {
+    .motif .halo.on, .motif .pend { animation: none; }
+  }
+
+  .clock { font-variant-numeric: tabular-nums; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .tz { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .now { margin: 4px 0 18px; }
+  .now b { color: var(--accent); }
+
+  .legend { display: grid; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--panel);
+  }
+  .row.on { border-color: var(--active); box-shadow: inset 0 0 0 1px var(--active); }
+  .row .name { font-size: 13px; font-weight: 600; }
+  .row .span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--idle); justify-self: center; }
+  .row.on .dot { background: var(--active); }
+
+  .timeline { margin-top: 24px; }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: .25; }
+  .bar .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+  .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+  .countdown { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .countdown b { color: var(--text); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 34px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Cross-form coordination · live</div>
+  <h1>人以中心，机器按时段被准入</h1>
+  <p class="lead">
+    中心是人与其安全域；四种自主形态在外环各占一个受权窗口，经门禁进入共享空间。
+    下面的画面按<strong>北京时间</strong>实时切换值班窗口。
+  </p>
+
+  <div class="layout">
+    <div>
+      <svg class="motif" id="motif" viewBox="0 0 560 560" role="img"
+           aria-label="人与四种自主形态的分时准入示意，当前值班窗口随北京时间切换"></svg>
+      <div class="timeline">
+        <div class="bar">
+          <div class="fill" id="fill"></div>
+          <div class="mark" id="mark"></div>
+        </div>
+        <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      </div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+
+    <aside>
+      <div class="tz">Asia/Shanghai</div>
+      <div class="clock" id="clock">--:--:--</div>
+      <p class="now" id="nowline">当前值班：<b>—</b></p>
+      <div class="legend" id="legend"></div>
+    </aside>
+  </div>
+
+  <footer>
+    数据来自本地时钟，不发起任何网络请求 · 时间窗按北京时间整 6 小时划分 ·
+    <a href="https://github.com/zxinyu-robot">GitHub</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const CX = 280, CY = 280;
+  const R_ENV = 196, R_AGENT = 132, R_CORE = 54;
+
+  // 四个形态，顺时针各占一个 6 小时窗口
+  const FORMS = [
+    { id: "humanoid", name: "人形",  span: "06–12", angle: 128, start: 6  },
+    { id: "wheeled",  name: "轮足",  span: "12–18", angle: 52,  start: 12 },
+    { id: "rotor",    name: "旋翼",  span: "18–24", angle: 305, start: 18 },
+    { id: "carrier",  name: "载运",  span: "00–06", angle: 214, start: 0  }
+  ];
+
+  const polar = (r, deg) => {
+    const a = (deg * Math.PI) / 180;
+    return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+  };
+  const arc = (r, a1, a2) => {
+    const [x1, y1] = polar(r, a1), [x2, y2] = polar(r, a2);
+    const large = Math.abs(a2 - a1) > 180 ? 1 : 0;
+    return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  };
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  // ---- glyphs (same vocabulary as the banner) ----
+  const glyphs = {
+    humanoid(g, h) {
+      el("circle", { cx: 0, cy: -9.5, r: 2.8, ...h }, g);
+      el("line", { x1: 0, y1: -6.6, x2: 0, y2: 0.6, ...h }, g);
+      el("line", { x1: -4.2, y1: -3.4, x2: 4.2, y2: -3.4, ...h }, g);
+      el("line", { x1: 0, y1: 0.6, x2: -3.1, y2: 6.6, ...h }, g);
+      el("line", { x1: 0, y1: 0.6, x2: 3.1, y2: 6.6, ...h }, g);
+    },
+    wheeled(g, h) {
+      el("line", { x1: -6, y1: -1.6, x2: 6, y2: -1.6, ...h }, g);
+      el("line", { x1: -6, y1: -1.6, x2: -6, y2: -6, ...h }, g);
+      el("line", { x1: 6, y1: -1.6, x2: 6, y2: -6, ...h }, g);
+      el("circle", { cx: -4.2, cy: 2.9, r: 2.8, ...h }, g);
+      el("circle", { cx: 4.2, cy: 2.9, r: 2.8, ...h }, g);
+    },
+    carrier(g, h) {
+      el("rect", { x: -5.2, y: -7.8, width: 10.4, height: 7, rx: 1.4, ...h }, g);
+      el("line", { x1: -5.2, y1: -0.8, x2: 5.2, y2: -0.8, ...h }, g);
+      el("circle", { cx: -2.7, cy: 2.9, r: 2.5, ...h }, g);
+      el("circle", { cx: 2.7, cy: 2.9, r: 2.5, ...h }, g);
+    },
+    rotor(g, h) {
+      el("circle", { cx: 0, cy: 0, r: 2, ...h }, g);
+      for (const [dx, dy] of [[6, -3.8], [-6, -3.8], [6, 3.8], [-6, 3.8]]) {
+        el("line", { x1: 0, y1: 0, x2: dx, y2: dy, ...h }, g);
+        el("circle", { cx: dx, cy: dy, r: 2.2, ...h }, g);
+      }
+    }
+  };
+
+  const svg = document.getElementById("motif");
+  const nodes = { slots: [], halos: [], gates: [], wins: [] };
+
+  // envelope + graduations
+  el("circle", { class: "env", cx: CX, cy: CY, r: R_ENV }, svg);
+  for (let d = 0; d < 360; d += 15) {
+    const [x1, y1] = polar(R_ENV - 7, d), [x2, y2] = polar(R_ENV + 4, d);
+    el("line", { class: "grad", x1, y1, x2, y2 }, svg);
+  }
+
+  // per-form: spoke, halo, slot, gate, glyph, window label
+  FORMS.forEach((f, i) => {
+    const [sx, sy] = polar(R_ENV, f.angle);
+    const [ix, iy] = polar(R_CORE + 5, f.angle);
+    el("line", { class: "spoke", x1: ix, y1: iy, x2: sx, y2: sy }, svg);
+
+    nodes.halos.push(el("path", { class: "halo", d: arc(R_ENV, f.angle - 15, f.angle + 15) }, svg));
+    nodes.slots.push(el("path", { class: "slot", d: arc(R_ENV, f.angle - 11, f.angle + 11) }, svg));
+
+    const [gx, gy] = polar(R_ENV, f.angle);
+    nodes.gates.push(el("rect", { class: "gate", x: gx - 4.4, y: gy - 4.4, width: 8.8, height: 8.8 }, svg));
+
+    const [ax, ay] = polar(R_AGENT, f.angle);
+    const g = el("g", { class: "agent", transform: `translate(${ax.toFixed(1)} ${ay.toFixed(1)}) scale(1.5)` }, svg);
+    glyphs[f.id](g, {});
+
+    const [wx, wy] = polar(R_ENV + 26, f.angle);
+    const t = el("text", { class: "win", x: wx.toFixed(1), y: (wy + 5).toFixed(1), "text-anchor": "middle" }, svg);
+    t.textContent = f.span;
+    nodes.wins.push(t);
+  });
+
+  // pending occupancy between two windows
+  el("path", { class: "pend", d: arc(R_ENV, 254, 272) }, svg);
+
+  // the person, at the centre, inside a protective ring
+  el("circle", { class: "core", cx: CX, cy: CY, r: R_CORE }, svg);
+  const person = el("g", { class: "person", transform: `translate(${CX} ${CY + 2}) scale(2.6)` }, svg);
+  glyphs.humanoid(person, {});
+
+  // ---- legend ----
+  const legend = document.getElementById("legend");
+  const rows = FORMS.map(f => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<span class="dot"></span><span class="name">${f.name}</span><span class="span">${f.span}</span>`;
+    legend.appendChild(row);
+    return row;
+  });
+
+  // ---- time: Beijing wall clock, independent of the viewer's timezone ----
+  const clockEl = document.getElementById("clock");
+  const nowEl = document.getElementById("nowline");
+  const fillEl = document.getElementById("fill");
+  const markEl = document.getElementById("mark");
+  const cdEl = document.getElementById("countdown");
+
+  const override = new URLSearchParams(location.search).get("t");
+  if (override) document.querySelector(".tz").textContent = "Asia/Shanghai · 预览";
+  const fixedMinutes = override && /^\d{1,2}:\d{2}$/.test(override)
+    ? (() => { const [h, m] = override.split(":").map(Number); return h * 60 + m; })()
+    : null;
+
+  const beijing = (date = new Date()) => new Date(date.getTime() + (date.getTimezoneOffset() + 480) * 60000);
+  const pad = n => String(n).padStart(2, "0");
+
+  let currentIdx = -1;
+
+  function apply(idx) {
+    if (idx === currentIdx) return;
+    currentIdx = idx;
+    FORMS.forEach((f, i) => {
+      const on = i === idx;
+      nodes.slots[i].classList.toggle("on", on);
+      nodes.halos[i].classList.toggle("on", on);
+      nodes.gates[i].classList.toggle("on", on);
+      nodes.wins[i].classList.toggle("on", on);
+      rows[i].classList.toggle("on", on);
+    });
+    nowEl.innerHTML = `当前值班：<b>${FORMS[idx].name} · ${FORMS[idx].span}</b>`;
+  }
+
+  function tick() {
+    const bj = beijing();
+    const h = bj.getHours(), m = bj.getMinutes(), s = bj.getSeconds();
+    const minutes = fixedMinutes !== null ? fixedMinutes : h * 60 + m + s / 60;
+
+    clockEl.textContent = fixedMinutes !== null
+      ? `${pad(Math.floor(fixedMinutes / 60))}:${pad(fixedMinutes % 60)}:00`
+      : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    const idx = FORMS.findIndex(f => {
+      const end = f.start + 6;
+      return minutes >= f.start * 60 && minutes < end * 60;
+    });
+    apply(idx < 0 ? 0 : idx);
+
+    const pct = (minutes / 1440) * 100;
+    fillEl.style.width = pct.toFixed(2) + "%";
+    markEl.style.left = `calc(${pct.toFixed(2)}% - 1px)`;
+
+    const nextStart = (Math.floor(minutes / 360) + 1) * 6;
+    const remain = Math.max(0, nextStart * 60 - minutes);
+    const rh = Math.floor(remain / 60), rm = Math.floor(remain % 60), rs = Math.floor((remain * 60) % 60);
+    cdEl.innerHTML = `距下一次交接 <b>${pad(rh)}:${pad(rm)}:${pad(rs)}</b>`;
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
