@@ -16,6 +16,10 @@
 
 **[进入技术 Wiki →](https://github.com/zxinyu-robot/zxinyu-robot/wiki)**
 
+## 项目索引
+
+各方向的远程仓库入口统一整理在 **[robot-learning-portfolio](https://github.com/zxinyu-robot/robot-learning-portfolio)**，按导航与定位运行时、空间状态与地图、学习与策略、边缘与协同基础设施分类，不另存代码副本。
+
 ## 协作和联系方式
 
 - 欢迎围绕机器人运行时、空间状态、故障恢复、多机器人协同和可复现验证展开讨论与协作。

@@ -22,6 +22,10 @@ My background, technical system, engineering values, project map, engineering ca
 - [Engineering Cases](https://github.com/zxinyu-robot/zxinyu-robot/wiki/Engineering-Cases)
 - [Validation and Evidence](https://github.com/zxinyu-robot/zxinyu-robot/wiki/Validation-and-Evidence)
 
+## Project Index
+
+Remote repository entry points by direction are collected in **[robot-learning-portfolio](https://github.com/zxinyu-robot/robot-learning-portfolio)** — runtime, spatial state, learning, and edge infrastructure — with no duplicated code copies.
+
 ## What I Build
 
 ### Reliable Autonomy
