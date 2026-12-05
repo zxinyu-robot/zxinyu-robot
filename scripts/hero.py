@@ -303,10 +303,11 @@ def hero(theme: dict, now: dt.datetime) -> str:
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>
-  <text x="26" y="134" font-family="{FONT}" font-size="17" font-weight="600" fill="{c['text']}">Spatial representation · Cross-form coordination</text>
-  <rect x="24" y="150" width="96" height="2" rx="1" fill="url(#rule)"/>
-{''.join(f'<rect x="{x:.1f}" y="162" width="{13 + len(t) * 7.2:.1f}" height="26" rx="13" fill="none" stroke="{c["line"]}"/>'
-          f'<text x="{x + (13 + len(t) * 7.2) / 2:.1f}" y="179" font-family="{FONT}" font-size="11" fill="{c["muted"]}" text-anchor="middle">{t}</text>'
+  <text x="26" y="130" font-family="{FONT}" font-size="16" font-weight="700" fill="{c['text']}">Spatial Intelligence Representation AI</text>
+  <text x="26" y="152" font-family="{FONT}" font-size="15" font-weight="500" fill="{c['muted']}">Human-Robot Collaborative Partnership</text>
+  <rect x="24" y="162" width="96" height="2" rx="1" fill="url(#rule)"/>
+{''.join(f'<rect x="{x:.1f}" y="172" width="{13 + len(t) * 7.2:.1f}" height="26" rx="13" fill="none" stroke="{c["line"]}"/>'
+          f'<text x="{x + (13 + len(t) * 7.2) / 2:.1f}" y="189" font-family="{FONT}" font-size="11" fill="{c["muted"]}" text-anchor="middle">{t}</text>'
           for x, t in _chip_positions(["C++ / Python", "Voxel / Hash", "Edge Inference"]))}
 </svg>
 """
