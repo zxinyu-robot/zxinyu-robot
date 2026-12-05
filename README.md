@@ -80,25 +80,17 @@
 
 ## 🛠️ 技术栈
 
+**语言与框架**<br>
+<img alt="C++" src="https://img.shields.io/badge/C%2B%2B-0d7f76?style=flat-square&labelColor=18181b&logo=cplusplus&logoColor=white"> <img alt="Python" src="https://img.shields.io/badge/Python-0d7f76?style=flat-square&labelColor=18181b&logo=python&logoColor=white"> <img alt="C" src="https://img.shields.io/badge/C-0d7f76?style=flat-square&labelColor=18181b&logo=c&logoColor=white"> <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0d7f76?style=flat-square&labelColor=18181b&logo=pytorch&logoColor=white"> <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-0d7f76?style=flat-square&labelColor=18181b&logo=opencv&logoColor=white"> <img alt="ROS" src="https://img.shields.io/badge/ROS-0d7f76?style=flat-square&labelColor=18181b&logo=ros&logoColor=white">
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,py,c,pytorch,opencv,ros&theme=dark">
-    <img alt="语言与框架" src="https://skillicons.dev/icons?i=cpp,py,c,pytorch,opencv,ros&theme=light">
-  </picture>
-</p>
+**空间表征与优化**<br>
+<img alt="Eigen" src="https://img.shields.io/badge/Eigen-0d7f76?style=flat-square&labelColor=18181b"> <img alt="Ceres" src="https://img.shields.io/badge/Ceres-0d7f76?style=flat-square&labelColor=18181b"> <img alt="GTSAM" src="https://img.shields.io/badge/GTSAM-0d7f76?style=flat-square&labelColor=18181b"> <img alt="PCL" src="https://img.shields.io/badge/PCL-0d7f76?style=flat-square&labelColor=18181b"> <img alt="MuJoCo" src="https://img.shields.io/badge/MuJoCo-0d7f76?style=flat-square&labelColor=18181b">
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=dark">
-    <img alt="工程工具" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
-  </picture>
-</p>
+**推理与部署**<br>
+<img alt="CUDA" src="https://img.shields.io/badge/CUDA-0d7f76?style=flat-square&labelColor=18181b&logo=nvidia&logoColor=white"> <img alt="TensorRT" src="https://img.shields.io/badge/TensorRT-0d7f76?style=flat-square&labelColor=18181b"> <img alt="RKNN" src="https://img.shields.io/badge/RKNN-0d7f76?style=flat-square&labelColor=18181b"> <img alt="NumPy" src="https://img.shields.io/badge/NumPy-0d7f76?style=flat-square&labelColor=18181b&logo=numpy&logoColor=white"> <img alt="Transformers" src="https://img.shields.io/badge/Transformers-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white">
 
-<p><img alt="Eigen" src="https://img.shields.io/badge/Eigen-0d7f76?style=flat-square&labelColor=18181b"> <img alt="Ceres" src="https://img.shields.io/badge/Ceres-0d7f76?style=flat-square&labelColor=18181b"> <img alt="GTSAM" src="https://img.shields.io/badge/GTSAM-0d7f76?style=flat-square&labelColor=18181b"> <img alt="PCL" src="https://img.shields.io/badge/PCL-0d7f76?style=flat-square&labelColor=18181b"> <img alt="MuJoCo" src="https://img.shields.io/badge/MuJoCo-0d7f76?style=flat-square&labelColor=18181b"></p>
-
-<p><img alt="CUDA" src="https://img.shields.io/badge/CUDA-0d7f76?style=flat-square&labelColor=18181b&logo=nvidia&logoColor=white"> <img alt="TensorRT" src="https://img.shields.io/badge/TensorRT-0d7f76?style=flat-square&labelColor=18181b"> <img alt="RKNN" src="https://img.shields.io/badge/RKNN-0d7f76?style=flat-square&labelColor=18181b"> <img alt="NumPy" src="https://img.shields.io/badge/NumPy-0d7f76?style=flat-square&labelColor=18181b&logo=numpy&logoColor=white"> <img alt="Transformers" src="https://img.shields.io/badge/Transformers-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></p>
-
+**工程工具**<br>
+<img alt="CMake" src="https://img.shields.io/badge/CMake-0d7f76?style=flat-square&labelColor=18181b&logo=cmake&logoColor=white"> <img alt="Bash" src="https://img.shields.io/badge/Bash-0d7f76?style=flat-square&labelColor=18181b&logo=gnubash&logoColor=white"> <img alt="Docker" src="https://img.shields.io/badge/Docker-0d7f76?style=flat-square&labelColor=18181b&logo=docker&logoColor=white"> <img alt="Linux" src="https://img.shields.io/badge/Linux-0d7f76?style=flat-square&labelColor=18181b&logo=linux&logoColor=white"> <img alt="Git" src="https://img.shields.io/badge/Git-0d7f76?style=flat-square&labelColor=18181b&logo=git&logoColor=white"> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-0d7f76?style=flat-square&labelColor=18181b&logo=github&logoColor=white">
 
 ## 📊 统计
 
