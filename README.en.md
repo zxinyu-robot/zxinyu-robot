@@ -21,7 +21,7 @@
 
 ## 🧭 About
 
-- 🧭 **Robot navigation algorithm and systems engineer.** My current research line is **spatial representation and computational optimization**: how spatial information is organised, estimated, optimised, retrieved and compressed — and how that serves autonomous navigation and embodied decision-making.
+- 🧭 **Robotics algorithm engineer.** My current research line is **spatial representation and computational optimization**: how spatial information is organised, estimated, optimised, retrieved and compressed — and how that serves autonomous navigation and embodied decision-making.
 - 🧱 **Data structures and spatial discretisation** — C++ containers, grids, Voxel / Octree / Hash Map, and the trade-offs in map resolution and update strategy.
 - 📐 **State estimation and spatial optimisation** — probability, Kalman filtering, information matrices and observation fusion; factor graphs, non-linear least squares and sparse back-ends.
 - 🧩 **Sparse representation and incremental mapping** — voxel hashing, sparse indexing, incremental updates, spatial queries and cross-machine sync, measured by memory footprint, insert and query latency.
