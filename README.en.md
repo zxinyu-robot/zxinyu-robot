@@ -24,18 +24,17 @@ My background, technical system, engineering values, project map, engineering ca
 
 ## Project Index
 
-Remote repository entry points by direction are collected in **[robot-learning-portfolio](https://github.com/zxinyu-robot/robot-learning-portfolio)** — runtime, spatial state, learning, and edge infrastructure — with no duplicated code copies.
+Remote repository entry points by direction are collected in **[portfolio](https://github.com/zxinyu-robot/portfolio)** — runtime, spatial state, learning, and edge infrastructure — with no duplicated code copies.
 
 ## What I Build
 
 ### Reliable Autonomy
 
-- **[quadruped-crossfloor-nav-ws](https://github.com/zxinyu-robot/quadruped-crossfloor-nav-ws)** — Go2 quadruped cross-floor navigation case.
+- **[autonomous-robot-task-navigation](https://github.com/zxinyu-robot/autonomous-robot-task-navigation)** — autonomous task navigation runtime for offline and weak-network scenarios.
 - **[legged-navigation-runtime](https://github.com/zxinyu-robot/legged-navigation-runtime)** — legged navigation runtime, failure recovery, and diagnostics.
 
 ### Spatial Intelligence
 
-- **[ForkSpatial-Runtime-Engine](https://github.com/zxinyu-robot/ForkSpatial-Runtime-Engine)** — state contracts, execution leases, and spatial-state runtime.
 - **[spatial-map-foundation](https://github.com/zxinyu-robot/spatial-map-foundation)** — map tiles, spatial anchoring, and versioned state transactions.
 
 ### Multi-Agent Systems
@@ -44,13 +43,15 @@ Remote repository entry points by direction are collected in **[robot-learning-p
 
 ### Embodied Learning
 
-- **[embodied-learning-baselines-](https://github.com/zxinyu-robot/embodied-learning-baselines-)** — embodied-learning baselines and interactive navigation experiments.
+- **[interactive-nav-learning](https://github.com/zxinyu-robot/interactive-nav-learning)** — interruptible interactive navigation learning with behavior cloning and DAgger-style aggregation.
+- **[terrain-carry-rl](https://github.com/zxinyu-robot/terrain-carry-rl)** — whole-body RL scaffold with teacher–student distillation.
+- **[CleanRobot-Sim2Real-skill](https://github.com/zxinyu-robot/CleanRobot-Sim2Real-skill)** — simulation-first manipulation skill learning and evaluation.
 
 ## Selected Cases
 
 - **Case A: UAV Navigation** — autonomous navigation in GPS-denied and weak-network environments; see [uav](https://github.com/zxinyu-robot/uav).
-- **Case B: Quadruped Cross-Floor Navigation** — a Go2 cross-floor autonomy loop; see [quadruped-crossfloor-nav-ws](https://github.com/zxinyu-robot/quadruped-crossfloor-nav-ws).
-- **Case C: Spatial Runtime** — spatial state, execution leases, and intelligent-system interaction; see [ForkSpatial-Runtime-Engine](https://github.com/zxinyu-robot/ForkSpatial-Runtime-Engine).
+- **Case B: Quadruped Cross-Floor Navigation** — a Go2 cross-floor autonomy loop; see [autonomous-robot-task-navigation](https://github.com/zxinyu-robot/autonomous-robot-task-navigation).
+- **Case C: Spatial Runtime** — spatial state, execution leases, and intelligent-system interaction; see [spatial-map-foundation](https://github.com/zxinyu-robot/spatial-map-foundation).
 
 ## Current Focus
 
@@ -65,7 +66,7 @@ Open to discussions and collaboration around robot runtime systems, spatial stat
 
 Priority entry points:
 
-- [ForkSpatial-Runtime-Engine](https://github.com/zxinyu-robot/ForkSpatial-Runtime-Engine)
+- [spatial-map-foundation](https://github.com/zxinyu-robot/spatial-map-foundation)
 - [legged-navigation-runtime](https://github.com/zxinyu-robot/legged-navigation-runtime)
 - [swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)
 
