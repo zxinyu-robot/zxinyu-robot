@@ -176,7 +176,6 @@ def hero(theme: dict) -> str:
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>
-  <text x="252" y="98" font-family="{FONT}" font-size="22" font-weight="600" fill="{c['muted']}">曾欣宇</text>
   <text x="26" y="132" font-family="{FONT}" font-size="16" font-weight="600" fill="{c['text']}">Cross-form autonomous coordination · Spatial intelligence · Reliable autonomy</text>
   <text x="26" y="156" font-family="{FONT}" font-size="13" fill="{c['muted']}">Shared spatial state, permission-bounded collaboration, and runtimes that stay explainable under failure.</text>
   <rect x="24" y="166" width="120" height="2" rx="1" fill="url(#rule)"/>
