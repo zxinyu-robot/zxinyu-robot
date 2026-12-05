@@ -81,6 +81,16 @@ def glyph_person(x: float, y: float, color: str, w: float = 1.35, scale: float =
     )
 
 
+def patrol(dist: float, dur: str, phase: float = 0.0) -> str:
+    """Slide an element along its corridor and back, eased at both ends."""
+    a, b = dist * (1 - phase), dist * (-1 + phase)
+    return (
+        f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+        f'values="0 0; {a:.1f} 0; {b:.1f} 0; 0 0" dur="{dur}" repeatCount="indefinite" '
+        f'calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1; .45 0 .55 1"/>'
+    )
+
+
 def glyph_robot(x: float, y: float, color: str, w: float = 1.35, scale: float = 1.28) -> str:
     """Humanoid machine: boxed head with antenna, plated torso, jointed limbs."""
     s = f'stroke="{color}" stroke-width="{w}" stroke-linecap="round" fill="none"'
@@ -184,7 +194,12 @@ def hero(theme: dict, now: dt.datetime) -> str:
 
     # ---- the person, unscheduled, at ground level ----
     px, py = 706.0, ground_y - 6.6 * 2.0
-    person = glyph_person(px, py, c["accent"], w=1.6, scale=2.0)
+    person = (
+        f'<g>{glyph_person(px, py, c["accent"], w=1.6, scale=2.0)}'
+        f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+        f'values="0 0; 0 -1.2; 0 0" dur="6.5s" repeatCount="indefinite" calcMode="spline" '
+        f'keySplines=".45 0 .55 1; .45 0 .55 1"/></g>'
+    )
 
     # ---- machines ----
     machines = [
@@ -197,7 +212,12 @@ def hero(theme: dict, now: dt.datetime) -> str:
     parts = []
     for kind, mx, sc in machines:
         my = ground_y - ground_drop[kind] * sc
-        parts.append(glyph_for[kind](mx, my, c["accent"], scale=sc))
+        travel = 26.0 if kind == "humanoid" else 22.0
+        dur = "7s" if kind == "humanoid" else "8.5s"
+        parts.append(
+            f'<g>{glyph_for[kind](mx, my, c["accent"], scale=sc)}'
+            f'{patrol(travel, dur, phase=0.5 if kind == "quadruped" else 0.0)}</g>'
+        )
         parts.append(
             f'<rect x="{mx - 2.8:.1f}" y="{ground_y - 2.8:.1f}" width="5.6" height="5.6" '
             f'fill="{c["accent"] if kind == active else "none"}" stroke="{c["accent"]}" '
@@ -213,10 +233,11 @@ def hero(theme: dict, now: dt.datetime) -> str:
     # ---- rotorcraft, above the ground layer ----
     rx_, ry_ = 706.0, 50.0
     parts.append(
+        f'<g>{patrol(44.0, "11s")}'
         f'<g>{glyph_rotor(rx_, ry_, c["accent"], scale=1.5)}'
-        f'<animateTransform attributeName="transform" type="translate" '
-        f'values="0 0; 0 -3.5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" '
-        f'keySplines=".45 0 .55 1; .45 0 .55 1"/></g>'
+        f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+        f'values="0 0; 0 -3; 0 0" dur="3.6s" repeatCount="indefinite" calcMode="spline" '
+        f'keySplines=".45 0 .55 1; .45 0 .55 1"/></g></g>'
     )
     parts.append(
         f'<rect x="{rx_ - 2.8:.1f}" y="{air_y - 2.8:.1f}" width="5.6" height="5.6" '
@@ -231,14 +252,6 @@ def hero(theme: dict, now: dt.datetime) -> str:
     parts.append(
         f'<line x1="{rx_:.1f}" y1="{air_y}" x2="{rx_:.1f}" y2="{ground_y - 22}" '
         f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".22" stroke-dasharray="2 5"/>'
-    )
-
-    parts.append(
-        f'<circle r="2.2" fill="{c["accent"]}" fill-opacity=".9">'
-        f'<animateMotion dur="3.6s" repeatCount="indefinite" '
-        f'path="M{rx_:.1f} {air_y} L{rx_:.1f} {ground_y - 26}"/>'
-        f'<animate attributeName="fill-opacity" values="0;.9;.9;0" dur="3.6s" repeatCount="indefinite"/>'
-        f'</circle>'
     )
 
     # ---- negotiation channel: the person is linked to every machine ----
