@@ -212,7 +212,12 @@ def hero(theme: dict, now: dt.datetime) -> str:
 
     # ---- rotorcraft, above the ground layer ----
     rx_, ry_ = 706.0, 50.0
-    parts.append(glyph_rotor(rx_, ry_, c["accent"], scale=1.5))
+    parts.append(
+        f'<g>{glyph_rotor(rx_, ry_, c["accent"], scale=1.5)}'
+        f'<animateTransform attributeName="transform" type="translate" '
+        f'values="0 0; 0 -3.5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" '
+        f'keySplines=".45 0 .55 1; .45 0 .55 1"/></g>'
+    )
     parts.append(
         f'<rect x="{rx_ - 2.8:.1f}" y="{air_y - 2.8:.1f}" width="5.6" height="5.6" '
         f'fill="{c["accent"] if "rotor" == active else "none"}" stroke="{c["accent"]}" '
@@ -226,6 +231,14 @@ def hero(theme: dict, now: dt.datetime) -> str:
     parts.append(
         f'<line x1="{rx_:.1f}" y1="{air_y}" x2="{rx_:.1f}" y2="{ground_y - 22}" '
         f'stroke="{c["accent"]}" stroke-width="1" stroke-opacity=".22" stroke-dasharray="2 5"/>'
+    )
+
+    parts.append(
+        f'<circle r="2.2" fill="{c["accent"]}" fill-opacity=".9">'
+        f'<animateMotion dur="3.6s" repeatCount="indefinite" '
+        f'path="M{rx_:.1f} {air_y} L{rx_:.1f} {ground_y - 26}"/>'
+        f'<animate attributeName="fill-opacity" values="0;.9;.9;0" dur="3.6s" repeatCount="indefinite"/>'
+        f'</circle>'
     )
 
     # ---- negotiation channel: the person is linked to every machine ----
@@ -246,6 +259,12 @@ def hero(theme: dict, now: dt.datetime) -> str:
     # ---- the active machine gets a floor glow ----
     glow_map = {"humanoid": (620.0, ground_y), "quadruped": (800.0, ground_y), "rotor": (rx_, air_y)}
     gx, gy = glow_map[active]
+    pulse = (
+        f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="4" fill="none" stroke="{c["accent"]}" stroke-width="1.4">'
+        f'<animate attributeName="r" values="4;16;16" dur="2.8s" repeatCount="indefinite"/>'
+        f'<animate attributeName="stroke-opacity" values=".55;0;0" dur="2.8s" repeatCount="indefinite"/>'
+        f'</circle>'
+    )
     glow = (
         f'<ellipse cx="{gx:.1f}" cy="{gy:.1f}" rx="26" ry="5" fill="{c["accent"]}">'
         f'<animate attributeName="fill-opacity" values=".08;.26;.08" dur="3.2s" repeatCount="indefinite"/>'
@@ -267,6 +286,7 @@ def hero(theme: dict, now: dt.datetime) -> str:
   {''.join(parts)}
   {person}
   {glow}
+  {pulse}
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>

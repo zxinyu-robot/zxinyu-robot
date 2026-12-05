@@ -1,8 +1,7 @@
-<div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612050518">
-  <img alt="Xinyu Zeng — cross-form autonomous coordination, spatial intelligence, reliable autonomy" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612050518" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-dark.svg?v=202612051325">
+  <img alt="Xinyu Zeng — cross-form autonomous coordination, spatial intelligence, reliable autonomy" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/brand/hero-light.svg?v=202612051325" width="880">
 </picture>
 
 <p>
@@ -11,11 +10,10 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612050518">
-  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612050518" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-dark.svg?v=202612051325">
+  <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612051325" width="880">
 </picture>
 
-</div>
 
 ## 🧭 About
 
@@ -81,7 +79,6 @@ The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records 
 
 ## 🛠️ Tech Stack
 
-<div align="center">
 
 <p>
   <picture>
@@ -101,20 +98,18 @@ The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records 
 
 <p><img alt="CUDA" src="https://img.shields.io/badge/CUDA-0d7f76?style=flat-square&labelColor=18181b&logo=nvidia&logoColor=white"> <img alt="TensorRT" src="https://img.shields.io/badge/TensorRT-0d7f76?style=flat-square&labelColor=18181b"> <img alt="RKNN" src="https://img.shields.io/badge/RKNN-0d7f76?style=flat-square&labelColor=18181b"> <img alt="NumPy" src="https://img.shields.io/badge/NumPy-0d7f76?style=flat-square&labelColor=18181b&logo=numpy&logoColor=white"> <img alt="Transformers" src="https://img.shields.io/badge/Transformers-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></p>
 
-</div>
 
 ## 📊 Stats
 
-<div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612050518">
-  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612050518" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-dark.svg?v=202612051325">
+  <img alt="GitHub overview" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/overview-light.svg?v=202612051325" width="808">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612050518">
-  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612050518" width="808">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-dark.svg?v=202612051325">
+  <img alt="Repository languages" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/languages-light.svg?v=202612051325" width="808">
 </picture>
 
 <picture>
@@ -122,10 +117,7 @@ The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records 
   <img alt="Contribution snake" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/output/snake.svg">
 </picture>
 
-</div>
 
 ---
 
-<div align="center">
 <sub>⏰ Refreshed every 6 hours by GitHub Actions · <img alt="profile views" src="https://komarev.com/ghpvc/?username=zxinyu-robot&abbreviated=true&color=0d7f76&style=flat-square"></sub>
-</div>
