@@ -23,9 +23,7 @@
   body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 22px 64px; }
-  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-  h1 { margin: 10px 0 6px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; }
-  .lead { color: var(--muted); margin: 0 0 26px; max-width: 64ch; font-size: 14px; }
+  .eyebrow { display: block; margin-bottom: 22px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; align-items: start; }
   @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
@@ -66,7 +64,21 @@
   .row.human { border-style: dashed; }
   .row.human .dot { background: none; border: 1px solid var(--muted); }
 
-  .timeline { margin-top: 22px; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text);
+         border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  input[type="range"] { flex: 1 1 220px; min-width: 160px; accent-color: var(--accent); cursor: pointer; }
+  .hint { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+  .row { cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+  .row:hover { border-color: var(--accent); }
+  .motif .agent, .motif .person { cursor: pointer; }
+  .motif .agent:hover > *, .motif .person:hover > * { stroke-opacity: 1; }
+  .motif .hit { fill: transparent; stroke: none; }
+  .motif .agent:focus-visible, .motif .person:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .timeline { margin-top: 18px; }
   .bar { position: relative; height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
   .bar .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: .25; }
   .bar .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
@@ -81,17 +93,17 @@
 <body>
 <div class="wrap">
   <div class="eyebrow">Cross-form coordination · live</div>
-  <h1>人在地面，机器分层分时接入</h1>
-  <p class="lead">
-    地面一层：人、人形机器人与四足机器人处在同一高度；空中一层：旋翼单独通行。
-    每台机器经门禁进入共享空间，各占一个八小时窗口；<strong>人不排班</strong>。
-    画面按<strong>北京时间</strong>实时切换。
-  </p>
 
   <div class="layout">
     <div>
-      <svg class="motif" id="motif" viewBox="0 0 560 520" role="img"
+      <svg class="motif" id="motif" viewBox="0 0 560 444" role="img"
            aria-label="地面层为人、人形与四足，空中层为旋翼；各机器经门禁按八小时窗口接入，当前窗口随北京时间切换"></svg>
+      <div class="controls">
+        <button class="btn" id="play" type="button" aria-pressed="false">▶ 播放一天</button>
+        <input id="scrub" type="range" min="0" max="1439" step="1" value="720" aria-label="拖动查看一天中的任意时刻">
+        <button class="btn" id="now" type="button">回到现在</button>
+      </div>
+      <p class="hint">拖动时间轴，或点击机器与右侧条目，预览它在自己窗口里的状态；播放时可以看到门禁按 8 小时交接。</p>
       <div class="timeline">
         <div class="bar">
           <div class="fill" id="fill"></div>
@@ -188,8 +200,17 @@
 
   MACHINES.forEach(m => {
     const y = m.layer === "air" ? 96 : GROUND_Y - m.drop * 2.0;
-    const g = el("g", { class: "agent", transform: `translate(${m.x} ${y}) scale(2.0)` }, svg);
+    const g = el("g", {
+      class: "agent", tabindex: "0", role: "button",
+      "aria-label": `${m.name}，${m.layer === "air" ? "空中" : "地面"}层，窗口 ${m.span}`,
+      transform: `translate(${m.x} ${y}) scale(2.0)`
+    }, svg);
+    el("circle", { class: "hit", cx: 0, cy: 0, r: 16 }, g);
     glyphs[glyphFor[m.id]](g);
+    g.addEventListener("click", () => selectMachine(m));
+    g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMachine(m); }
+    });
 
     const gy = m.layer === "air" ? AIR_Y : GROUND_Y;
     nodes.gates.push(el("rect", { class: "gate", x: m.x - 4.6, y: gy - 4.6, width: 9.2, height: 9.2 }, svg));
@@ -204,15 +225,29 @@
 
   el("path", { class: "pend", d: `M352 ${AIR_Y} L414 ${AIR_Y}` }, svg);
 
-  const personG = el("g", { class: "person",
-    transform: `translate(${PERSON.x} ${GROUND_Y - 6.6 * PERSON.scale}) scale(${PERSON.scale})` }, svg);
+  const personG = el("g", {
+    class: "person", tabindex: "0", role: "button", "aria-label": "人，地面层，常驻，不排班",
+    transform: `translate(${PERSON.x} ${GROUND_Y - 6.6 * PERSON.scale}) scale(${PERSON.scale})`
+  }, svg);
+  el("circle", { class: "hit", cx: 0, cy: 0, r: 14 }, personG);
   glyphs.person(personG);
+  personG.addEventListener("click", () => selectPerson());
+  personG.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPerson(); }
+  });
 
   const legend = document.getElementById("legend");
   const rows = MACHINES.map(m => {
     const row = document.createElement("div");
     row.className = "row";
     row.innerHTML = `<span class="dot"></span><span class="name">${m.name}</span><span class="span">${m.span}</span>`;
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.setAttribute("aria-label", `${m.name}，窗口 ${m.span}`);
+    row.addEventListener("click", () => selectMachine(m));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMachine(m); }
+    });
     legend.appendChild(row);
     return row;
   });
@@ -227,14 +262,28 @@
   const markEl = document.getElementById("mark");
   const cdEl = document.getElementById("countdown");
 
-  const override = new URLSearchParams(location.search).get("t");
-  if (override) document.querySelector(".tz").textContent = "Asia/Shanghai · 预览";
-  const fixedMinutes = override && /^\d{1,2}:\d{2}$/.test(override)
-    ? (() => { const [h, m] = override.split(":").map(Number); return h * 60 + m; })()
-    : null;
-
   const beijing = (d = new Date()) => new Date(d.getTime() + (d.getTimezoneOffset() + 480) * 60000);
   const pad = n => String(n).padStart(2, "0");
+
+  const clockEl2 = clockEl, nowEl2 = nowEl;
+  const scrub = document.getElementById("scrub");
+  const playBtn = document.getElementById("play");
+  const nowBtn = document.getElementById("now");
+  const tzEl = document.querySelector(".tz");
+
+  // state: null = follow the real Beijing clock, number = preview that minute
+  const state = { preview: null, playing: false, timer: null };
+
+  const override = new URLSearchParams(location.search).get("t");
+  if (override && /^\d{1,2}:\d{2}$/.test(override)) {
+    const [oh, om] = override.split(":").map(Number);
+    state.preview = oh * 60 + om;
+  }
+
+  function activeIndexFor(minutes) {
+    const blockStart = Math.floor(minutes / 480) * 480;
+    return MACHINES.findIndex(m => m.start * 60 === blockStart);
+  }
 
   let current = -1;
   function apply(idx) {
@@ -246,34 +295,96 @@
       nodes.wins[i].classList.toggle("on", on);
       nodes.glows[i].classList.toggle("on", on);
       rows[i].classList.toggle("on", on);
+      rows[i].setAttribute("aria-pressed", String(on));
     });
-    nowEl.innerHTML = `当前值班：<b>${MACHINES[idx].name} · ${MACHINES[idx].span}</b>`;
+    nowEl2.innerHTML = `当前值班：<b>${MACHINES[idx].name} · ${MACHINES[idx].span}</b>`;
   }
 
-  function tick() {
+  function render() {
     const bj = beijing();
-    const h = bj.getHours(), m = bj.getMinutes(), s = bj.getSeconds();
-    const minutes = fixedMinutes !== null ? fixedMinutes : h * 60 + m + s / 60;
+    const liveMinutes = bj.getHours() * 60 + bj.getMinutes() + bj.getSeconds() / 60;
+    const minutes = state.preview === null ? liveMinutes : state.preview;
 
-    clockEl.textContent = fixedMinutes !== null
-      ? `${pad(Math.floor(fixedMinutes / 60))}:${pad(fixedMinutes % 60)}:00`
-      : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    clockEl2.textContent = state.preview === null
+      ? `${pad(bj.getHours())}:${pad(bj.getMinutes())}:${pad(bj.getSeconds())}`
+      : `${pad(Math.floor(state.preview / 60))}:${pad(Math.round(state.preview % 60))}`;
 
-    const hourNow = fixedMinutes !== null ? Math.floor(fixedMinutes / 60) : h;
-    apply(MACHINES.findIndex(m => m.start === Math.floor(hourNow / 8) * 8));
+    tzEl.textContent = state.preview === null ? "Asia/Shanghai" : "Asia/Shanghai · 预览";
+    apply(activeIndexFor(minutes));
 
     const pct = (minutes / 1440) * 100;
     fillEl.style.width = pct.toFixed(2) + "%";
     markEl.style.left = `calc(${pct.toFixed(2)}% - 1px)`;
+    if (document.activeElement !== scrub) scrub.value = String(Math.round(minutes));
 
-    const nextStart = (Math.floor(minutes / 480) + 1) * 8;
-    const remain = Math.max(0, nextStart * 60 - minutes);
+    const nextStart = (Math.floor(minutes / 480) + 1) * 480;
+    const remain = Math.max(0, nextStart - minutes);
     const rh = Math.floor(remain / 60), rm = Math.floor(remain % 60), rs = Math.floor((remain * 60) % 60);
     cdEl.innerHTML = `距下一次交接 <b>${pad(rh)}:${pad(rm)}:${pad(rs)}</b>`;
   }
 
-  tick();
-  setInterval(tick, 1000);
+  function setPreview(minutes) {
+    state.preview = ((minutes % 1440) + 1440) % 1440;
+    render();
+  }
+
+  function clearPreview() {
+    state.preview = null;
+    stopPlaying();
+    render();
+  }
+
+  function selectMachine(m) {
+    stopPlaying();
+    setPreview(m.start * 60 + 60);
+    const layer = m.layer === "air" ? "空中层" : "地面层";
+    nowEl2.innerHTML = `已选：<b>${m.name}</b> · ${layer} · 窗口 <b>${m.span}</b>`;
+  }
+
+  function selectPerson() {
+    stopPlaying();
+    clearPreview();
+    nowEl2.innerHTML = `已选：<b>人</b> · 地面层 · <b>常驻，不排班</b>`;
+  }
+
+  function startPlaying() {
+    state.playing = true;
+    playBtn.setAttribute("aria-pressed", "true");
+    playBtn.textContent = "❚❚ 暂停";
+    let cursor = state.preview === null ? beijing().getHours() * 60 : state.preview;
+    state.timer = setInterval(() => {
+      cursor = (cursor + 6) % 1440;      // one day in ~4 minutes at 100 ms steps
+      state.preview = cursor;
+      render();
+    }, 100);
+  }
+
+  function stopPlaying() {
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    state.playing = false;
+    playBtn.setAttribute("aria-pressed", "false");
+    playBtn.textContent = "▶ 播放一天";
+  }
+
+  playBtn.addEventListener("click", () => state.playing ? (stopPlaying(), render()) : startPlaying());
+  nowBtn.addEventListener("click", clearPreview);
+  scrub.addEventListener("input", () => {
+    stopPlaying();
+    state.preview = Number(scrub.value);
+    render();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input, textarea")) return;
+    if (e.key === "ArrowRight") { stopPlaying(); setPreview((state.preview ?? beijing().getHours() * 60) + 60); }
+    if (e.key === "ArrowLeft")  { stopPlaying(); setPreview((state.preview ?? beijing().getHours() * 60) - 60); }
+    if (e.key === "Escape") clearPreview();
+    if (e.key === " ") { e.preventDefault(); state.playing ? (stopPlaying(), render()) : startPlaying(); }
+  });
+
+  render();
+  setInterval(() => { if (state.preview === null && !state.playing) render(); }, 1000);
 })();
 </script>
 </body>

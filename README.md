@@ -18,8 +18,6 @@
   <img alt="Year progress" src="https://raw.githubusercontent.com/zxinyu-robot/zxinyu-robot/main/assets/stats/year-light.svg?v=202612050438" width="880">
 </picture>
 
-<sub><a href="https://zxinyu-robot.github.io/zxinyu-robot/">交互版 · 按北京时间实时切换 →</a></sub>
-
 </div>
 
 ## 🧭 关于
