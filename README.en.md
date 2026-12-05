@@ -22,7 +22,7 @@
 - 📐 **State estimation and spatial optimisation** — probability, Kalman filtering, information matrices and observation fusion; factor graphs, non-linear least squares and sparse back-ends.
 - 🧩 **Sparse representation and incremental mapping** — voxel hashing, sparse indexing, incremental updates, spatial queries and cross-machine sync, measured by memory footprint, insert and query latency.
 - ⚡ **Efficient inference and model compression** — KV cache and context compression for VLA, INT8 / INT4 quantisation, TensorRT / RKNN on-device inference, compared on memory, P95 latency and throughput.
-- 🤝 **Cross-form coordination and governance** — rotorcraft, humanoid and quadruped unified under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), studying permission boundaries and safe degradation; the person stays on the ground and is never scheduled, while machines are admitted in gated time windows.
+- 🤝 **Cross-form coordination and governance** — rotorcraft, humanoid and quadruped unified under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), studying permission boundaries and safe degradation.
 - 📫 Happy to talk about spatial representation, mapping and inference optimisation — reach me through the badges above.
 
 ## 🔬 Featured Projects

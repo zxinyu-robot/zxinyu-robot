@@ -23,7 +23,7 @@
 - 📐 **状态估计与空间优化** —— 概率统计、卡尔曼滤波、信息矩阵与观测融合；因子图、非线性最小二乘与稀疏后端优化。
 - 🧩 **稀疏表征与增量建图** —— Voxel Hashing、稀疏索引、增量更新、空间查询与跨机同步，关注内存占用、插入与查询延迟。
 - ⚡ **高效推理与模型压缩** —— VLA 的 KV Cache 与上下文压缩、INT8 / INT4 量化、TensorRT / RKNN 端侧推理，比较显存、P95 时延与吞吐。
-- 🤝 **跨形态协同与社会治理** —— 旋翼、人形与四足统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究权限边界与安全降级；人在地面层、不排班，机器分层分时经门禁接入。
+- 🤝 **跨形态协同与社会治理** —— 旋翼、人形与四足统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究权限边界与安全降级。
 - 📫 欢迎围绕空间表征、建图与推理优化交流 —— 通过上方徽章联系我。
 
 ## 🔬 代表项目
