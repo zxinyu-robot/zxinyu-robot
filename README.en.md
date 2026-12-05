@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://huggingface.co/RobotPelicans"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-RobotPelicans-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></a>
-  <a href="https://github.com/zxinyu-robot/portfolio"><img alt="Project index" src="https://img.shields.io/badge/Project%20index-repositories-0d7f76?style=flat-square&labelColor=18181b"></a>
+  <a href="https://zxinyu-robot.github.io/portfolio/"><img alt="Project index" src="https://img.shields.io/badge/Project%20index-repositories-0d7f76?style=flat-square&labelColor=18181b"></a>
 </p>
 
 <picture>
@@ -74,7 +74,7 @@
 
 ## 🗂️ Project Map
 
-All repositories are organised by direction in **[portfolio](https://github.com/zxinyu-robot/portfolio)**: navigation and localization runtimes, spatial state and mapping, learning and policies, edge and coordination infrastructure.
+All repositories are organised by direction in the **[project index](https://zxinyu-robot.github.io/portfolio/)** (repo list: [portfolio](https://github.com/zxinyu-robot/portfolio)): navigation and localization runtimes, spatial state and mapping, learning and policies, edge and coordination infrastructure.
 The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records engineering values, project relationships and validation methods.
 
 ## 🛠️ Tech Stack

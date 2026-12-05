@@ -7,7 +7,7 @@
 <p>
   <a href="https://huggingface.co/RobotPelicans"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-RobotPelicans-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></a>
   <a href="https://mp.weixin.qq.com/s/P-YrXc1eNrKBHbHvUd07pQ"><img alt="WeChat" src="https://img.shields.io/badge/WeChat-%E4%BD%9B%E7%A7%91%E6%80%9D%E6%83%B3%E5%BD%95-0d7f76?style=flat-square&labelColor=18181b&logo=wechat&logoColor=white"></a>
-  <a href="https://github.com/zxinyu-robot/portfolio"><img alt="Project index" src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E7%B4%A2%E5%BC%95-index-0d7f76?style=flat-square&labelColor=18181b"></a>
+  <a href="https://zxinyu-robot.github.io/portfolio/"><img alt="Project index" src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E7%B4%A2%E5%BC%95-index-0d7f76?style=flat-square&labelColor=18181b"></a>
 </p>
 
 <picture>
@@ -75,7 +75,7 @@
 
 ## 🗂️ 项目地图
 
-全部仓库按方向整理在 **[portfolio](https://github.com/zxinyu-robot/portfolio)**：导航与定位运行时、空间状态与地图、学习与策略、边缘与协同基础设施。
+全部仓库按方向整理在 **[项目索引](https://zxinyu-robot.github.io/portfolio/)**（仓库清单见 [portfolio](https://github.com/zxinyu-robot/portfolio)）：导航与定位运行时、空间状态与地图、学习与策略、边缘与协同基础设施。
 另有 [技术 Wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) 记录工程价值观、项目关系与验证方法。
 
 ## 🛠️ 技术栈
