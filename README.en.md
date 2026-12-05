@@ -21,12 +21,13 @@
 
 ## 🧭 About
 
-- 🧭 **Robot navigation algorithm and systems engineer.** My focus is turning localization, mapping and task execution into runtimes that stay explainable, degradable and reproducible in the real world.
-- 🛰️ **Spatial state** is the recurring theme: embedding local SLAM increments into one coordinate frame and managing map state through versioned transactions, instead of letting every module keep its own local truth.
-- ⚡ Hands-on with **edge deployment** on Jetson Orin NX and RK3588 — TensorRT / RKNN quantization and on-device inference profiling.
-- 🧩 **Cross-form coordination** is where I want the work to go: unifying rotorcraft, humanoid and quadruped platforms under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), and studying permission boundaries and safe degradation across agents rather than stacking single-robot capabilities.
-- 🧠 Currently extending into **multimodal model deployment and policy learning**: on-device multimodal integration, BC / DAgger, PPO with teacher–student distillation, and Sim2Sim evaluation.
-- 📫 Happy to talk about robot runtimes, spatial state, failure recovery and reproducible validation — reach me through the badges above.
+- 🧭 **Robot navigation algorithm and systems engineer.** My current research line is **spatial representation and computational optimization**: how spatial information is organised, estimated, optimised, retrieved and compressed — and how that serves autonomous navigation and embodied decision-making.
+- 🧱 **Data structures and spatial discretisation** — C++ containers, grids, Voxel / Octree / Hash Map, and the trade-offs in map resolution and update strategy.
+- 📐 **State estimation and spatial optimisation** — probability, Kalman filtering, information matrices and observation fusion; factor graphs, non-linear least squares and sparse back-ends.
+- 🧩 **Sparse representation and incremental mapping** — voxel hashing, sparse indexing, incremental updates, spatial queries and cross-machine sync, measured by memory footprint, insert and query latency.
+- ⚡ **Efficient inference and model compression** — KV cache and context compression for VLA, INT8 / INT4 quantisation, TensorRT / RKNN on-device inference, compared on memory, P95 latency and throughput.
+- 🤝 **Cross-form coordination and governance** — rotorcraft, humanoid and quadruped unified under one set of state / map / directive contracts ([swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)), studying permission boundaries and safe degradation; the person stays on the ground and is never scheduled, while machines are admitted in gated time windows.
+- 📫 Happy to talk about spatial representation, mapping and inference optimisation — reach me through the badges above.
 
 ## 🔬 Featured Projects
 
@@ -94,11 +95,13 @@ The [technical wiki](https://github.com/zxinyu-robot/zxinyu-robot/wiki) records 
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=dark">
-    <img alt="Tooling and platform" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
+    <img alt="Engineering tooling" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
   </picture>
 </p>
 
-<sub>NumPy · pytest · Ruff · Hugging Face Transformers · MuJoCo · CycloneDDS</sub>
+<p><img alt="Eigen" src="https://img.shields.io/badge/Eigen-0d7f76?style=flat-square&labelColor=18181b"> <img alt="Ceres" src="https://img.shields.io/badge/Ceres-0d7f76?style=flat-square&labelColor=18181b"> <img alt="GTSAM" src="https://img.shields.io/badge/GTSAM-0d7f76?style=flat-square&labelColor=18181b"> <img alt="PCL" src="https://img.shields.io/badge/PCL-0d7f76?style=flat-square&labelColor=18181b"> <img alt="MuJoCo" src="https://img.shields.io/badge/MuJoCo-0d7f76?style=flat-square&labelColor=18181b"></p>
+
+<p><img alt="CUDA" src="https://img.shields.io/badge/CUDA-0d7f76?style=flat-square&labelColor=18181b&logo=nvidia&logoColor=white"> <img alt="TensorRT" src="https://img.shields.io/badge/TensorRT-0d7f76?style=flat-square&labelColor=18181b"> <img alt="RKNN" src="https://img.shields.io/badge/RKNN-0d7f76?style=flat-square&labelColor=18181b"> <img alt="NumPy" src="https://img.shields.io/badge/NumPy-0d7f76?style=flat-square&labelColor=18181b&logo=numpy&logoColor=white"> <img alt="Transformers" src="https://img.shields.io/badge/Transformers-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></p>
 
 </div>
 

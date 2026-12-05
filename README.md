@@ -22,12 +22,13 @@
 
 ## 🧭 关于
 
-- 🧭 机器人**导航算法与系统工程师**。工作重心是把定位、建图与任务执行做成在真实环境里可解释、可降级、可复现的运行时。
-- 🛰️ 关注 **空间状态**：把局部 SLAM 增量状态嵌入统一坐标，用版本化事务管理地图状态，而不是让各模块各自持有局部真值。
-- ⚡ 做过 **边缘异构部署**：Jetson Orin NX / RK3588，TensorRT / RKNN 量化与端侧推理性能分析。
-- 🧩 关注 **跨形态协同**：把旋翼、人形与四足平台统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究多体协作中的权限边界与安全降级，而不是把单体能力简单叠加。
-- 🧠 近期向 **多模态模型部署与策略学习** 延伸：多模态模型端侧接入、BC / DAgger、PPO / Teacher–Student 蒸馏与 Sim2Sim 评测。
-- 📫 欢迎围绕机器人运行时、空间状态、故障恢复与可复现验证交流 —— 通过上方徽章联系我。
+- 🧭 **机器人导航算法与系统工程师**，当前研究主线是**空间表征与计算优化**：从底层数据结构出发，研究空间信息如何被组织、估计、优化、检索与压缩，最终服务于机器人自主导航与具身智能决策。
+- 🧱 **数据结构与空间离散化** —— C++ 容器、栅格、Voxel / Octree / Hash Map，以及地图分辨率与更新策略的取舍。
+- 📐 **状态估计与空间优化** —— 概率统计、卡尔曼滤波、信息矩阵与观测融合；因子图、非线性最小二乘与稀疏后端优化。
+- 🧩 **稀疏表征与增量建图** —— Voxel Hashing、稀疏索引、增量更新、空间查询与跨机同步，关注内存占用、插入与查询延迟。
+- ⚡ **高效推理与模型压缩** —— VLA 的 KV Cache 与上下文压缩、INT8 / INT4 量化、TensorRT / RKNN 端侧推理，比较显存、P95 时延与吞吐。
+- 🤝 **跨形态协同与社会治理** —— 旋翼、人形与四足统一到同一套状态 / 地图 / 指令契约（[swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)），研究权限边界与安全降级；人在地面层、不排班，机器分层分时经门禁接入。
+- 📫 欢迎围绕空间表征、建图与推理优化交流 —— 通过上方徽章联系我。
 
 ## 🔬 代表项目
 
@@ -95,11 +96,13 @@
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=dark">
-    <img alt="工具与平台" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
+    <img alt="工程工具" src="https://skillicons.dev/icons?i=cmake,bash,docker,linux,git,github&theme=light">
   </picture>
 </p>
 
-<sub>NumPy · pytest · Ruff · Hugging Face Transformers · MuJoCo · CycloneDDS</sub>
+<p><img alt="Eigen" src="https://img.shields.io/badge/Eigen-0d7f76?style=flat-square&labelColor=18181b"> <img alt="Ceres" src="https://img.shields.io/badge/Ceres-0d7f76?style=flat-square&labelColor=18181b"> <img alt="GTSAM" src="https://img.shields.io/badge/GTSAM-0d7f76?style=flat-square&labelColor=18181b"> <img alt="PCL" src="https://img.shields.io/badge/PCL-0d7f76?style=flat-square&labelColor=18181b"> <img alt="MuJoCo" src="https://img.shields.io/badge/MuJoCo-0d7f76?style=flat-square&labelColor=18181b"></p>
+
+<p><img alt="CUDA" src="https://img.shields.io/badge/CUDA-0d7f76?style=flat-square&labelColor=18181b&logo=nvidia&logoColor=white"> <img alt="TensorRT" src="https://img.shields.io/badge/TensorRT-0d7f76?style=flat-square&labelColor=18181b"> <img alt="RKNN" src="https://img.shields.io/badge/RKNN-0d7f76?style=flat-square&labelColor=18181b"> <img alt="NumPy" src="https://img.shields.io/badge/NumPy-0d7f76?style=flat-square&labelColor=18181b&logo=numpy&logoColor=white"> <img alt="Transformers" src="https://img.shields.io/badge/Transformers-0d7f76?style=flat-square&labelColor=18181b&logo=huggingface&logoColor=white"></p>
 
 </div>
 
