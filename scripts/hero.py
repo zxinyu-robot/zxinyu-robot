@@ -270,12 +270,11 @@ def hero(theme: dict, now: dt.datetime) -> str:
 
   <text x="26" y="48" font-family="{FONT}" font-size="13" font-weight="700" letter-spacing="4.2" fill="{c['accent']}">HELLO, I AM</text>
   <text x="24" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="{c['text']}">Xinyu Zeng</text>
-  <text x="26" y="132" font-family="{FONT}" font-size="16" font-weight="600" fill="{c['text']}">Cross-form autonomous coordination · Spatial intelligence · Reliable autonomy</text>
-  <text x="26" y="156" font-family="{FONT}" font-size="13" fill="{c['muted']}">Shared spatial state, permission-bounded collaboration, and runtimes that stay explainable under failure.</text>
-  <rect x="24" y="166" width="120" height="2" rx="1" fill="url(#rule)"/>
-{''.join(f'<rect x="{x:.1f}" y="176" width="{13 + len(t) * 7.2:.1f}" height="26" rx="13" fill="none" stroke="{c["line"]}"/>'
-          f'<text x="{x + (13 + len(t) * 7.2) / 2:.1f}" y="193" font-family="{FONT}" font-size="11" fill="{c["muted"]}" text-anchor="middle">{t}</text>'
-          for x, t in _chip_positions(["ROS 2", "C++ / Python", "LiDAR–IMU SLAM", "Edge AI", "Policy Learning"]))}
+  <text x="26" y="134" font-family="{FONT}" font-size="17" font-weight="600" fill="{c['text']}">Spatial representation · Cross-form coordination</text>
+  <rect x="24" y="150" width="96" height="2" rx="1" fill="url(#rule)"/>
+{''.join(f'<rect x="{x:.1f}" y="162" width="{13 + len(t) * 7.2:.1f}" height="26" rx="13" fill="none" stroke="{c["line"]}"/>'
+          f'<text x="{x + (13 + len(t) * 7.2) / 2:.1f}" y="179" font-family="{FONT}" font-size="11" fill="{c["muted"]}" text-anchor="middle">{t}</text>'
+          for x, t in _chip_positions(["C++ / Python", "Voxel / Hash", "Edge Inference"]))}
 </svg>
 """
 
